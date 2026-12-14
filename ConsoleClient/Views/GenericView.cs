@@ -13,11 +13,20 @@ namespace ConsoleClient.Views
         private readonly IEntityDAO<T> _dao;
         private readonly string _objName;
 
+        protected virtual string ExtraMenu=> null;
+
+        protected virtual void ShowExtraMenu()
+        {
+
+        }
+
         protected GenericView(IEntityDAO<T> dao, string objName)
         {
             _dao = dao;
             _objName = objName;
         }
+
+
 
         // Run
 
@@ -33,8 +42,10 @@ namespace ConsoleClient.Views
                 System.Console.WriteLine("2 - Dodaj");
                 System.Console.WriteLine("3 - Izmeni");
                 System.Console.WriteLine("4 - Obriši");
+                if (ExtraMenu is not null)
+                    System.Console.WriteLine($"5 - {ExtraMenu}");
                 System.Console.WriteLine("0 - Nazad");
-                System.Console.WriteLine(">---------------------<");
+                System.Console.WriteLine(">-------------------<");
 
                 System.Console.Write("Unesite broj vašeg izbora: ");
                 choice = ConsoleViewUtils.SafeInputInt();
@@ -55,7 +66,10 @@ namespace ConsoleClient.Views
                     case 4:
                         Remove();
                         break;
-                   
+
+                    case 5 when ExtraMenu is not null:
+                        ShowExtraMenu();
+                        break;
                     case 0:
                         break;
 
@@ -104,14 +118,15 @@ namespace ConsoleClient.Views
 
         private void Update()
         {
-            Console.Write("Unesite id: ");
+            Console.Write("Unesite ID koji zelite menjati: ");
             int id = ConsoleViewUtils.SafeInputInt();
+            Console.WriteLine();
 
             T obj = _dao.GetById(id);
 
             if(obj == null)
             {
-                System.Console.WriteLine("ID " + id + " ne postoji u sistemu!");
+                System.Console.WriteLine("ID " + id + " ne postoji u sistemu!\n");
                 return;
             }
 

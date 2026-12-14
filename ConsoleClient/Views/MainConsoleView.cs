@@ -9,16 +9,30 @@ namespace ConsoleClient.Views
     internal class MainConsoleView
     {
         private readonly AdresaDAO _adreseDAO = new();
-        private readonly AutorDAO _autorDAO = new();
-        private readonly KnjigaDAO _knjigaDAO = new();
+        private readonly AutorDAO _autoriDAO = new();
+        private readonly KnjigaDAO _knjigeDAO = new();
 
-        private readonly AdresaView _adresaView;
-        private readonly AutorView _autorView;
+        private readonly IzdavacDAO _izdavaciDAO = new();
+        private readonly PosetilacDAO _posetiociDAO = new();
+        private readonly KupovinaDAO _kupovineDAO = new();
+
+        private readonly AdresaView _adreseView;
+        private readonly AutorView _autoriView;
+        private readonly KnjigaView _knjigeView;
+
+        private readonly IzdavacView _izdavaciView;
+        private readonly PosetilacView _posetiociView;
+        private readonly KupovinaView _kupovineView;
 
         public MainConsoleView()
         {
-            _adresaView = new AdresaView(_adreseDAO, _autorDAO);
-            _autorView = new AutorView(_autorDAO, _knjigaDAO);
+            _adreseView = new AdresaView(_adreseDAO, _autoriDAO, _posetiociDAO);
+            _autoriView = new AutorView(_autoriDAO, _knjigeDAO, _adreseDAO, _izdavaciDAO);
+            _knjigeView = new KnjigaView(_knjigeDAO, _autoriDAO);
+
+            _izdavaciView = new IzdavacView(_izdavaciDAO, _knjigeDAO, _autoriDAO);
+            _posetiociView = new PosetilacView(_posetiociDAO, _adreseDAO, _kupovineDAO, _knjigeDAO);
+            _kupovineView = new KupovinaView(_kupovineDAO, _posetiociDAO, _knjigeDAO);
         }
 
         public void Run()
@@ -45,22 +59,22 @@ namespace ConsoleClient.Views
                 {
 
                     case 1:
-                        
+                        _posetiociView.Run();
                         break;
                     case 2:
-                        _autorView.Run();
+                        _autoriView.Run();
                         break;
                     case 3:
-
+                        _knjigeView.Run();
                         break;
                     case 4:
-
+                        _kupovineView.Run();
                         break;
                     case 5:
-
+                        _izdavaciView.Run();
                         break;
                     case 6:
-                        _adresaView.Run();
+                        _adreseView.Run();
                         break;
 
                     case 0:
