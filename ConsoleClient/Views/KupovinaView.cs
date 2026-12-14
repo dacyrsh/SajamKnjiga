@@ -24,23 +24,32 @@ namespace ConsoleClient.Views
         // unos kupovine
         protected override Kupovina InputObj()
         {
-            int IDposetioca = ConsoleViewUtils.SafeInputInt("ID posetioca: ");
+            int IDposetioca, IDknjige;
+            Posetilac posetilac;
+            Knjiga knjiga;
 
-            int IDknjige = ConsoleViewUtils.SafeInputInt("ID knjige: ");
+            do{
+                IDposetioca = ConsoleViewUtils.SafeInputInt("ID posetioca: ");
+                posetilac = _posetiociDAO.GetById(IDposetioca);
 
-            Posetilac posetilac = _posetiociDAO.GetById(IDposetioca);
+                if (posetilac == null)
+                {
+                    System.Console.WriteLine("Posetilac ne postoji! Pokusajte ponovo.");
+                    System.Console.WriteLine();
+                }
+            } while (posetilac == null);
 
-            Knjiga knjiga = _knjigeDAO.GetById(IDknjige);
+            do{
+                IDknjige = ConsoleViewUtils.SafeInputInt("ID knjige: ");
+                knjiga = _knjigeDAO.GetById(IDknjige);
 
-            if (posetilac == null)
-            {
-                throw new Exception("Posetilac ne postoji!");
-            }
+                if (knjiga == null)
+                {
+                    System.Console.WriteLine("Knjiga ne postoji! Pokusajte ponovo.");
+                    System.Console.WriteLine();
+                }
 
-            if (knjiga == null)
-            {
-                throw new Exception("Knjiga ne postoji!");
-            }
+            } while (knjiga == null);
 
             if (!posetilac.Kupljene_knjige.Contains(IDknjige))
             {
