@@ -48,5 +48,80 @@ namespace WpfClient.Controllers
                 }
             }
         }
+
+        public bool Obrisi(int knjigaId, AutorController autorController)
+        {
+            Knjiga knjiga = _knjigaDAO.GetById(knjigaId);
+
+            if (knjiga == null)
+                return false;
+
+            autorController.UkloniKnjigu(knjigaId);
+
+            UkloniKnjiguKodIzdavaca(knjiga);
+
+            UkloniKupovineIZelje(knjigaId);
+
+            _knjigaDAO.Remove(knjigaId);
+
+            return true;
+        }
+
+        private void UkloniKnjiguKodIzdavaca(Knjiga knjiga)
+        {
+            IzdavacDAO _izdavacDAO = new IzdavacDAO();
+
+            foreach(Izdavac izdavac in _izdavacDAO.GetAll())
+            {
+                if(izdavac.Knjige.Contains(knjiga.Id) || izdavac.Id == knjiga.IDIzdavaca)
+                {
+                    izdavac.Knjige.RemoveAll(id => id == knjiga.Id);
+
+                    izdavac.Autori = _knjigaDAO.GetAll().Where(k => izdavac.Knjige.Contains(k.Id)).SelectMany(k => k.IDAutora).Distinct().ToList();
+
+                    if(izdavac.IDsefa != -1 && !izdavac.Autori.Contains(izdavac.IDsefa))
+                    {
+                        izdavac.IDsefa = -1;
+                    }
+
+                    _izdavacDAO.Update(izdavac);
+                }
+            }
+        }
+
+        private void UkloniKupovineIZelje(int knjigaId)
+        {
+            KupovinaDAO kupovinaDAO = new KupovinaDAO();
+            PosetilacDAO posetilacDAO = new PosetilacDAO();
+
+            List<Kupovina> kupovineZaBrisanje = kupovinaDAO.GetAll().Where(k => k.IDknjige == knjigaId).ToList();
+
+            List<int> idKupovina = kupovineZaBrisanje.Select(k => k.Id).ToList();
+
+            foreach(Kupovina kupovina in kupovineZaBrisanje)
+            {
+                kupovinaDAO.Remove(kupovina.Id);
+            }
+
+            foreach(Posetilac posetilac in posetilacDAO.GetAll())
+            {
+                bool promenjenaListaZelja = posetilac.Lista_zelja.RemoveAll(id => id == knjigaId) > 0;
+
+                bool promenjeneKupovine = posetilac.Kupljene_knjige.RemoveAll(id => idKupovina.Contains(id)) > 0;
+
+                bool kupac = kupovineZaBrisanje.Any(k => k.IDposetioca == posetilac.Id);
+
+                if(promenjeneKupovine || kupac)
+                {
+                    List<Kupovina> preostaleKupovine = kupovinaDAO.GetAll().Where(k => k.IDposetioca == posetilac.Id).ToList();
+                    posetilac.Ocena_recenzija = preostaleKupovine.Count == 0 ? 0 : preostaleKupovine.Average(k => k.Ocena);
+
+                    if(promenjenaListaZelja || promenjeneKupovine || kupac)
+                    {
+                        posetilacDAO.Update(posetilac);
+                    }
+                }
+            }
+        }
     }
 }

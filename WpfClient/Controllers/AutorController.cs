@@ -116,5 +116,18 @@ namespace WpfClient.Controllers
 
             return true;
         }
+
+        public void UkloniKnjigu(int knjigaId)
+        {
+            foreach(Autor autor in _autorDAO.GetAll())
+            {
+                if (autor.IDNapisanih_knjiga.Contains(knjigaId))
+                {
+                    autor.IDNapisanih_knjiga.RemoveAll(id => id == knjigaId);
+                    _autorDAO.Update(autor);
+                }
+
+            }
+        }
     }
 }
