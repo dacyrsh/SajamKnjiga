@@ -8,7 +8,7 @@
         Title="SajamKnjiga" Height="600" Width="900"
         WindowStartupLocation="CenterScreen">
     <Window.InputBindings>
-        <KeyBinding Key="Q"
+        <KeyBinding Key="C"
                 Modifiers="Control"
                 Command="{x:Static local:MainWindow.CloseCommand}"/>
         <KeyBinding Key="N"
@@ -52,7 +52,7 @@
                     <MenuItem Header="Autori" Click="Autori_Click"/>
                     <MenuItem Header="Izdavaci"/>
                     <MenuItem Header= "Close"  Command="{x:Static local:MainWindow.CloseCommand}"
-          InputGestureText="Ctrl+Q">
+          InputGestureText="Ctrl+C">
                         <MenuItem.Icon>
                             <Viewbox Width="16" Height="16">
                                 <Canvas Width="24" Height="24">

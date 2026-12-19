@@ -16,7 +16,6 @@ namespace WpfClient
     /// </summary>
     public partial class MainWindow : Window
     {
-        // zatvaranje preko precice Ctrl+Q
         public static readonly RoutedUICommand CloseCommand =
          new RoutedUICommand(
         "Close",
