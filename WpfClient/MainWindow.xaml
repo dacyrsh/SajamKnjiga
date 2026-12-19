@@ -20,9 +20,9 @@
                 <MenuItem Header="Save"/>
 
                 <MenuItem Header="Open">
-                    <MenuItem Header="Posetioci"/>
-                    <MenuItem Header="Knjige"/>
-                    <MenuItem Header="Autori"/>
+                    <MenuItem Header="Posetioci" Click="Posetioci_Click"/>
+                    <MenuItem Header="Knjige" Click="Knjige_Click"/>
+                    <MenuItem Header="Autori" Click="Autori_Click"/>
                     <MenuItem Header="Izdavaci"/>
                     <MenuItem Header= "Close" Click="Close_Click"/>
                 </MenuItem>
@@ -42,7 +42,7 @@
             <Button Content="Izmeni"/>
             <Button Content="Obrisi"/>
         </ToolBar>
-        <TabControl Grid.Row="2" Margin="10">
+        <TabControl x:Name="MainTabControl" Grid.Row="2" Margin="10">
             <TabItem Header="Posetioci">
                 <Grid>
                 </Grid>
