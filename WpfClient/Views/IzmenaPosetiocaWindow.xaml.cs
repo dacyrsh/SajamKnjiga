@@ -9,6 +9,8 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using Core.DAO;
+using Core.Models;
 
 namespace WpfClient.Views
 {
@@ -17,9 +19,34 @@ namespace WpfClient.Views
     /// </summary>
     public partial class IzmenaPosetiocaWindow : Window
     {
-        public IzmenaPosetiocaWindow()
+        private Posetilac _posetilac;
+        public IzmenaPosetiocaWindow(Posetilac posetilac)
         {
             InitializeComponent();
+            _posetilac = posetilac;
+
+            ClanskaKartaTextBox.Text = posetilac.Clanska_karta;
+            ImeTextBox.Text = posetilac.Ime;
+            PrezimeTextBox.Text = posetilac.Prezime;
+
+            DatumRodjenjaDatePicker.SelectedDate =posetilac.DatumRodjenja.ToDateTime(TimeOnly.MinValue);
+
+            TelefonTextBox.Text = posetilac.Telefon;
+            EmailTextBox.Text = posetilac.Email;
+            GodinaClanstvaTextBox.Text = posetilac.Godina_clanstva.ToString();
+
+            if (posetilac.Status == TipStatusa.Regular)
+            {
+                StatusComboBox.SelectedIndex = 0;
+            }
+            else
+            {
+                StatusComboBox.SelectedIndex = 1;
+            }
+
+            AdresaDAO adresaDAO = new AdresaDAO();
+            AdresaComboBox.ItemsSource = adresaDAO.GetAll();
+            AdresaComboBox.SelectedValue = posetilac.IDAdrese;
         }
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {
