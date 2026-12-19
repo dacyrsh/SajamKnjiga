@@ -51,7 +51,7 @@ namespace WpfClient.Views
             if (!IsLoaded)
                 return;
 
-            PotvrdiButton.IsEnabled = ValidiranTekst(ISBNTextBox.Text) &&
+            PotvrdiButton.IsEnabled = ValidiranTekst(ISBNTextBox.Text) && !_controller.PostojiISBN(ISBNTextBox.Text) &&
                 ValidiranTekst(NazivTextBox.Text) &&
                 ValidiranTekst(ZanrTextBox.Text) &&
                 int.TryParse(GodinaTextBox.Text, out int godina) && godina > 0 && godina <= DateTime.Today.Year &&
@@ -77,6 +77,10 @@ namespace WpfClient.Views
                 Cena = cena,
                 Br_strana = int.Parse(BrojStranaTextBox.Text)
             };
+
+            _controller.Dodaj(knjiga);
+
+            DialogResult = true;
         }
     }
 }
