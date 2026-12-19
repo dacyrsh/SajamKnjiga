@@ -12,6 +12,7 @@ using System.Windows.Threading;
 using Core.DAO;
 using WpfClient.DTO;
 using System.Collections.Generic;
+using WpfClient.Views;
 
 namespace WpfClient
 {
@@ -131,7 +132,11 @@ namespace WpfClient
         {
             if (MainTabControl.SelectedIndex == 0)
             {
-                MessageBox.Show("Dodavanje posetioca");
+                DodajPosetiocaWindow prozor = new DodajPosetiocaWindow();
+
+                prozor.Owner = this;
+
+                prozor.ShowDialog();
             }
             else if (MainTabControl.SelectedIndex == 1)
             {
