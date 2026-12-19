@@ -100,6 +100,12 @@ namespace WpfClient.Controllers
                     promenjen = true;
                 }
 
+                if(izdavac.IDsefa == autorId)
+                {
+                    izdavac.IDsefa = -1;
+                    promenjen = true;
+                }
+
                 if(promenjen)
                 {
                     _izdavacDAO.Update(izdavac);
