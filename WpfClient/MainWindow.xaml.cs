@@ -9,6 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
+using Core.DAO;
 
 namespace WpfClient
 {
@@ -61,14 +62,19 @@ namespace WpfClient
             Width = SystemParameters.WorkArea.Width * 0.75;
             Height = SystemParameters.WorkArea.Height * 0.75;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            
+            // Vreme
             _timer = new DispatcherTimer();
             _timer.Interval = TimeSpan.FromSeconds(1);
             _timer.Tick += (sender, e) =>
             {
                 DateTimeStatusText.Text = DateTime.Now.ToString("HH:mm:ss dd.MM.yyyy.");
             };
-
             _timer.Start();
+
+            // Prikaz autora
+            AutorDAO autorDAO = new AutorDAO();
+            AutoriDataGrid.ItemsSource = autorDAO.GetAll();
         }
         private void Posetioci_Click(object sender, RoutedEventArgs e)
         {
