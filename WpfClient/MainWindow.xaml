@@ -244,7 +244,7 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN1}" Width="*"/>
                             <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="*"/>
-                            <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" Width="*"/>
+                            <DataGridTextColumn Header="Cena" Binding="{Binding Cena, StringFormat={}{0:F2}}" Width="*"/>
                             <DataGridTextColumn Header="Godina izdanja" Binding="{Binding Godina_izdanja}" Width="*"/>
                             <DataGridTextColumn Header="Zanr" Binding="{Binding Zanr}" Width="*"/>
                         </DataGrid.Columns>
