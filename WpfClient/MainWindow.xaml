@@ -227,6 +227,15 @@
             </TabItem>
             <TabItem Header="Autori">
                 <Grid>
+                    <DataGrid x:Name="AutoriDataGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False" SelectionMode="Single" Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
+                            <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
+                            <DataGridTextColumn Header="Broj licne karte" Binding="{Binding Licna_karta}" Width="*"/>
+                            <DataGridTextColumn Header="Datum rodjenja" Binding="{Binding Datum, StringFormat={}{0:dd.MM.yyyy.}}" Width="*"/>
+                            <DataGridTextColumn Header="E-mail" Binding="{Binding Email}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
                 </Grid>
             </TabItem>
             <TabItem Header="Knjige">
