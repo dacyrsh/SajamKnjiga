@@ -19,6 +19,9 @@ namespace WpfClient
         public MainWindow()
         {
             InitializeComponent();
+            Width = SystemParameters.WorkArea.Width * 0.75;
+            Height = SystemParameters.WorkArea.Height * 0.75;
+            WindowStartupLocation = WindowStartupLocation.CenterScreen;
         }
     }
 }
