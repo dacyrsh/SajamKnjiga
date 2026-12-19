@@ -11,6 +11,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Text.RegularExpressions;
 using Core.DAO;
+using Core.Models;
 
 namespace WpfClient.Views
 {
@@ -32,7 +33,47 @@ namespace WpfClient.Views
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Dodavanje posetioca");
+            if (!PotvrdiButton.IsEnabled)
+                return;
+
+            int idAdrese = (int)AdresaComboBox.SelectedValue;
+
+            DateOnly datumRodjenja =
+                DateOnly.FromDateTime(DatumRodjenjaDatePicker.SelectedDate.Value);
+
+            int godinaClanstva = int.Parse(GodinaClanstvaTextBox.Text);
+
+            TipStatusa status;
+
+            if (((ComboBoxItem)StatusComboBox.SelectedItem).Content.ToString() == "Regular")
+            {
+                status = TipStatusa.Regular;
+            }
+            else
+            {
+                status = TipStatusa.Vip;
+            }
+
+            Posetilac noviPosetilac = new Posetilac(
+                0,
+                ImeTextBox.Text,
+                PrezimeTextBox.Text,
+                datumRodjenja,
+                idAdrese,
+                TelefonTextBox.Text,
+                EmailTextBox.Text,
+                ClanskaKartaTextBox.Text,
+                godinaClanstva,
+                status,
+                0
+            );
+            PosetilacDAO posetilacDAO = new PosetilacDAO();
+
+            posetilacDAO.Add(noviPosetilac);
+
+            MessageBox.Show("Posetilac je uspesno dodat!");
+
+            DialogResult = true;
         }
         private void Validacija_TextChanged(object sender, TextChangedEventArgs e)
         {
