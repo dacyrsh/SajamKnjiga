@@ -1,4 +1,7 @@
-﻿using System.Text;
+﻿using Core.DAO;
+using Core.Models;
+using System.Collections.Generic;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -13,7 +16,7 @@ using Core.DAO;
 using WpfClient.Controllers;
 using WpfClient.Views;
 using WpfClient.DTO;
-using System.Collections.Generic;
+using WpfClient.Views;
 
 namespace WpfClient
 {
@@ -83,22 +86,9 @@ namespace WpfClient
             // Prikaz knjiga
             KnjigaDAO knjigaDAO = new KnjigaDAO();
             KnjigeDataGrid.ItemsSource = knjigaDAO.GetAll();
-            // Prikaz posetilaca
 
-            PosetilacDAO posetilacDAO = new PosetilacDAO();
-            AdresaDAO adresaDAO = new AdresaDAO();
-
-            List<PosetilacDTO> posetilacDTO = new List<PosetilacDTO>();
-
-            foreach (var posetilac in posetilacDAO.GetAll())
-            {
-                var adresa = adresaDAO.GetById(posetilac.IDAdrese);
-
-                PosetilacDTO dto = new PosetilacDTO(posetilac, adresa);
-
-                posetilacDTO.Add(dto);
-            }
-            PosetiociDataGrid.ItemsSource = posetilacDTO;
+            UcitajPosetioce();
+            
         }
         private void Posetioci_Click(object sender, RoutedEventArgs e)
         {
@@ -133,7 +123,14 @@ namespace WpfClient
         {
             if (MainTabControl.SelectedIndex == 0)
             {
-                MessageBox.Show("Dodavanje posetioca");
+                DodajPosetiocaWindow prozor = new DodajPosetiocaWindow();
+
+                prozor.Owner = this;
+
+                if (prozor.ShowDialog() == true)
+                {
+                   UcitajPosetioce();
+                }
             }
             else if (MainTabControl.SelectedIndex == 1)
             {
@@ -205,6 +202,20 @@ namespace WpfClient
             string tekst = SearchTextBox.Text;
 
             MessageBox.Show($"Pretraga: {tekst}");
+        }
+        private void UcitajPosetioce()
+        {
+            PosetilacDAO posetilacDAO = new PosetilacDAO();
+            AdresaDAO adresaDAO = new AdresaDAO();
+
+            List<PosetilacDTO> posetilacDTO = new List<PosetilacDTO>();
+            foreach (var posetilac in posetilacDAO.GetAll())
+            {
+                var adresa = adresaDAO.GetById(posetilac.IDAdrese);
+                PosetilacDTO dto = new PosetilacDTO(posetilac, adresa);
+                posetilacDTO.Add(dto);
+            }
+            PosetiociDataGrid.ItemsSource = posetilacDTO;
         }
     }
 }
