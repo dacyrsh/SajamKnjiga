@@ -17,6 +17,9 @@
         <KeyBinding Key="S"
             Modifiers="Control"
             Command="{x:Static local:MainWindow.SaveCommand}"/>
+        <KeyBinding Key="E"
+            Modifiers="Control"
+            Command="{x:Static local:MainWindow.EditCommand}"/>
     </Window.InputBindings>
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static local:MainWindow.CloseCommand}"
@@ -25,6 +28,8 @@
                     Executed="NewCommand_Executed"/>
         <CommandBinding Command="{x:Static local:MainWindow.SaveCommand}"
                     Executed="SaveCommand_Executed"/>
+        <CommandBinding Command="{x:Static local:MainWindow.EditCommand}"
+                    Executed="EditCommand_Executed"/>
     </Window.CommandBindings>
     <Grid>
         <Grid.RowDefinitions>
@@ -88,7 +93,21 @@
             </MenuItem>
 
             <MenuItem Header="Edit">
-                <MenuItem Header="Edit"/>
+                <MenuItem Header="Edit" Command="{x:Static local:MainWindow.EditCommand}"
+          InputGestureText="Ctrl+E">
+                    <MenuItem.Icon>
+                        <Viewbox Width="16" Height="16">
+                            <Canvas Width="24" Height="24">
+                                <Path Data="M 4,17 L 3,21 L 7,20 L 19,8 L 16,5 Z"
+                      Fill="#F9A825"
+                      Stroke="#795548"
+                      StrokeThickness="1"/>
+                                <Path Data="M 16,5 L 18,3 L 21,6 L 19,8 Z"
+                      Fill="#616161"/>
+                            </Canvas>
+                        </Viewbox>
+                    </MenuItem.Icon>
+                </MenuItem>
                 <MenuItem Header="Delete"/>
             </MenuItem>
 

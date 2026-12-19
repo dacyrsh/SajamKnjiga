@@ -37,6 +37,13 @@ namespace WpfClient
         "Save",
         typeof(MainWindow)
         );
+        //edit
+        public static readonly RoutedUICommand EditCommand =
+        new RoutedUICommand(
+        "Edit",
+        "Edit",
+        typeof(MainWindow)
+        );
 
         public MainWindow()
         {
@@ -92,6 +99,21 @@ namespace WpfClient
         private void SaveCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             MessageBox.Show("Save komanda je pokrenuta.");
+        }
+        private void EditCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (MainTabControl.SelectedIndex == 0)
+            {
+                MessageBox.Show("Izmena posetioca");
+            }
+            else if (MainTabControl.SelectedIndex == 1)
+            {
+                MessageBox.Show("Izmena autora");
+            }
+            else if (MainTabControl.SelectedIndex == 2)
+            {
+                MessageBox.Show("Izmena knjige");
+            }
         }
     }
 }
