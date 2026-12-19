@@ -30,5 +30,10 @@ namespace WpfClient.Controllers
         {
             _knjigaDAO.Add(knjiga);
         }
+
+        public List<Knjiga> GetKnjigeAutora(Autor autor)
+        {
+            return _knjigaDAO.GetAll().Where(k => autor.IDNapisanih_knjiga.Contains(k.Id)).ToList();
+        }
     }
 }

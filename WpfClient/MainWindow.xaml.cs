@@ -178,7 +178,21 @@ namespace WpfClient
             }
             else if (MainTabControl.SelectedIndex == 1)
             {
-                MessageBox.Show("Izmena autora");
+                if (AutoriDataGrid.SelectedItem is Autor autor)
+                {
+                    IzmenaAutoraWindow prozor = new IzmenaAutoraWindow(_autorController, autor, _knjigaController);
+
+                    prozor.Owner = this;
+
+                    if (prozor.ShowDialog() == true)
+                    {
+                        AutoriDataGrid.Items.Refresh();
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Morate prvo izabrati autora za izmenu! :c");
+                }
             }
             else if (MainTabControl.SelectedIndex == 2)
             {
