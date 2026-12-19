@@ -100,10 +100,12 @@
                    Text="Adresa:"
                    Margin="0,10"/>
 
-        <TextBox Grid.Row="7" Grid.Column="1"
-                 x:Name="AdresaTextBox"
-                 Margin="0,5"
-                 TextChanged="Validacija_TextChanged"/>
+        <ComboBox Grid.Row="7"
+          Grid.Column="1"
+          x:Name="AdresaComboBox"
+          Margin="0,5"
+          SelectedValuePath="Id"
+          SelectionChanged="Validacija_SelectionChanged"/>
         <!-- GODINA CLANSTVA -->
         <TextBlock Grid.Row="8"
            Grid.Column="0"

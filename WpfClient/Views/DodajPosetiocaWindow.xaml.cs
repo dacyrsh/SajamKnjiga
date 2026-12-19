@@ -10,6 +10,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 using System.Text.RegularExpressions;
+using Core.DAO;
 
 namespace WpfClient.Views
 {
@@ -21,6 +22,8 @@ namespace WpfClient.Views
         public DodajPosetiocaWindow()
         {
             InitializeComponent();
+            AdresaDAO adresaDAO = new AdresaDAO();
+            AdresaComboBox.ItemsSource = adresaDAO.GetAll();
         }
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {
@@ -54,7 +57,7 @@ namespace WpfClient.Views
                TelefonTextBox == null ||
                EmailTextBox == null ||
                StatusComboBox == null ||
-               AdresaTextBox == null ||
+               AdresaComboBox == null ||
                GodinaClanstvaTextBox == null)
             {
                 return;
@@ -67,7 +70,7 @@ namespace WpfClient.Views
             ValidanTelefon(TelefonTextBox.Text) &&
             ValidanEmail(EmailTextBox.Text) &&
             StatusComboBox.SelectedItem != null &&
-            !string.IsNullOrWhiteSpace(AdresaTextBox.Text) &&
+            AdresaComboBox.SelectedItem != null &&
             ValidnaGodinaClanstva();
 
                PotvrdiButton.IsEnabled = validno;
