@@ -28,6 +28,8 @@ namespace WpfClient
         private DispatcherTimer _timer;
         private readonly AutorController _autorController = new();
 
+        private readonly KnjigaController _knjigaController = new();
+
         // close
         public static readonly RoutedUICommand CloseCommand =
          new RoutedUICommand(
@@ -84,8 +86,19 @@ namespace WpfClient
             AutoriDataGrid.ItemsSource = _autorController.GetAll();
 
             // Prikaz knjiga
-            KnjigaDAO knjigaDAO = new KnjigaDAO();
-            KnjigeDataGrid.ItemsSource = knjigaDAO.GetAll();
+            KnjigeDataGrid.ItemsSource = _knjigaController.GetAll();
+            // Prikaz posetilaca
+
+            PosetilacDAO posetilacDAO = new PosetilacDAO();
+            AdresaDAO adresaDAO = new AdresaDAO();
+
+            List<PosetilacDTO> posetilacDTO = new List<PosetilacDTO>();
+
+            foreach (var posetilac in posetilacDAO.GetAll())
+            {
+                var adresa = adresaDAO.GetById(posetilac.IDAdrese);
+
+                PosetilacDTO dto = new PosetilacDTO(posetilac, adresa);
 
             UcitajPosetioce();
             
@@ -144,7 +157,13 @@ namespace WpfClient
             }
             else if (MainTabControl.SelectedIndex == 2)
             {
-                MessageBox.Show("Dodavanje knjige");
+                DodavanjeKnjigeWindow prozor = new DodavanjeKnjigeWindow(_knjigaController);
+                prozor.Owner = this;
+
+                if(prozor.ShowDialog() == true)
+                {
+                    KnjigeDataGrid.Items.Refresh();
+                }
             }
         }
         private void SaveCommand_Executed(object sender, ExecutedRoutedEventArgs e)

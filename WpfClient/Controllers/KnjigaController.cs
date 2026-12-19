@@ -7,7 +7,7 @@ using Core.Models;
 
 namespace WpfClient.Controllers
 {
-    internal class KnjigaController
+    public class KnjigaController
     {
         private readonly KnjigaDAO _knjigaDAO = new();
 
