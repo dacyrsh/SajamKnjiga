@@ -12,6 +12,8 @@ using System.Windows.Threading;
 using Core.DAO;
 using WpfClient.Controllers;
 using WpfClient.Views;
+using WpfClient.DTO;
+using System.Collections.Generic;
 
 namespace WpfClient
 {
@@ -81,6 +83,22 @@ namespace WpfClient
             // Prikaz knjiga
             KnjigaDAO knjigaDAO = new KnjigaDAO();
             KnjigeDataGrid.ItemsSource = knjigaDAO.GetAll();
+            // Prikaz posetilaca
+
+            PosetilacDAO posetilacDAO = new PosetilacDAO();
+            AdresaDAO adresaDAO = new AdresaDAO();
+
+            List<PosetilacDTO> posetilacDTO = new List<PosetilacDTO>();
+
+            foreach (var posetilac in posetilacDAO.GetAll())
+            {
+                var adresa = adresaDAO.GetById(posetilac.IDAdrese);
+
+                PosetilacDTO dto = new PosetilacDTO(posetilac, adresa);
+
+                posetilacDTO.Add(dto);
+            }
+            PosetiociDataGrid.ItemsSource = posetilacDTO;
         }
         private void Posetioci_Click(object sender, RoutedEventArgs e)
         {
