@@ -41,8 +41,11 @@ namespace WpfClient.Controllers
                     return false;
 
             Adresa? staraAdresa = GetAdresa(postojeci.IDAdrese);
-
-            if (staraAdresa == null || staraAdresa.Ulica != adresa.Ulica || staraAdresa.Broj != adresa.Broj || staraAdresa.Grad != adresa.Grad || staraAdresa.Drzava != adresa.Drzava)
+            if(adresa == null)
+            {
+                postojeci.IDAdrese = -1;
+            }
+            else if (staraAdresa == null || staraAdresa.Ulica != adresa.Ulica || staraAdresa.Broj != adresa.Broj || staraAdresa.Grad != adresa.Grad || staraAdresa.Drzava != adresa.Drzava)
             {
                 _adresaDAO.Add(adresa);
                 postojeci.IDAdrese = adresa.Id;

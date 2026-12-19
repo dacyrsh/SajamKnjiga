@@ -75,6 +75,25 @@ namespace WpfClient.Views
             return !string.IsNullOrWhiteSpace(tekst) && !tekst.Contains('|') && !tekst.Contains('\n') && !tekst.Contains('\r');
         }
 
+        private bool PraznaAdresa()
+        {
+            return string.IsNullOrWhiteSpace(UlicaTextBox.Text) &&
+                    string.IsNullOrWhiteSpace(BrojTextBox.Text) &&
+                    string.IsNullOrWhiteSpace(GradTextBox.Text) &&
+                    string.IsNullOrWhiteSpace(DrzavaTextBox.Text);
+        }
+
+        private bool ValidnaAdresa()
+        {
+            if (PraznaAdresa())
+                return true;
+
+            return ValidiranTekst(UlicaTextBox.Text) &&
+                   ValidiranTekst(BrojTextBox.Text) &&
+                   ValidiranTekst(GradTextBox.Text) &&
+                   ValidiranTekst(DrzavaTextBox.Text); 
+        }
+
         private void ValidirajFormu()
         {
             if (!IsLoaded)
@@ -92,10 +111,7 @@ namespace WpfClient.Views
                 !_controller.PostojiLicna(LicnaKartaTextBox.Text, _autor.Id) &&
                 int.TryParse(IskustvoTextBox.Text, out int godine) &&
                 godine >= 0 &&
-                ValidiranTekst(UlicaTextBox.Text) &&
-                ValidiranTekst(BrojTextBox.Text) &&
-                ValidiranTekst(GradTextBox.Text) &&
-                ValidiranTekst(DrzavaTextBox.Text);
+                ValidnaAdresa();
         }
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
@@ -107,9 +123,15 @@ namespace WpfClient.Views
                 return;
             }
 
-            Adresa adresa = new Adresa(UlicaTextBox.Text.Trim(), BrojTextBox.Text.Trim(), GradTextBox.Text.Trim(), DrzavaTextBox.Text.Trim(), 0);
+            Adresa? adresa = null;
+
+            if (!PraznaAdresa())
+            {
+                adresa = new Adresa(UlicaTextBox.Text.Trim(), BrojTextBox.Text.Trim(), GradTextBox.Text.Trim(), DrzavaTextBox.Text.Trim(), 0);
+            }
             Autor autor = new Autor
             {
+                Id = _autor.Id,
                 Ime = ImeTextBox.Text.Trim(),
                 Prezime = PrezimeTextBox.Text.Trim(),
                 Datum = DateOnly.FromDateTime(DatumDatePicker.SelectedDate.Value),
