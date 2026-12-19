@@ -78,5 +78,37 @@ namespace WpfClient.Controllers
 
             return adresa.Id;
         }
+
+        public bool Obrisi(int autorId, KnjigaController knjigaController)
+        {
+            Autor autor = _autorDAO.GetById(autorId);
+
+            if (autor == null)
+                return false;
+
+            knjigaController.UkloniAutora(autorId);
+
+            IzdavacDAO _izdavacDAO = new IzdavacDAO();
+
+            foreach(Izdavac izdavac in _izdavacDAO.GetAll())
+            {
+                bool promenjen = false;
+
+                if(izdavac.Autori.Contains(autorId))
+                {
+                    izdavac.Autori.RemoveAll(id => id == autorId);
+                    promenjen = true;
+                }
+
+                if(promenjen)
+                {
+                    _izdavacDAO.Update(izdavac);
+                }
+            }
+
+            _autorDAO.Remove(autorId);
+
+            return true;
+        }
     }
 }
