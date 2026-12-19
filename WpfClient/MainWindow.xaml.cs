@@ -22,7 +22,13 @@ namespace WpfClient
         "Close",
         "Close",
         typeof(MainWindow)
-    );
+        );
+        public static readonly RoutedUICommand NewCommand =
+        new RoutedUICommand(
+            "New",
+            "New",
+            typeof(MainWindow)
+        );
         public MainWindow()
         {
             InitializeComponent();
@@ -59,5 +65,21 @@ namespace WpfClient
         {
             Close();
         }
+        private void NewCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (MainTabControl.SelectedIndex == 0)
+            {
+                MessageBox.Show("Dodavanje posetioca");
+            }
+            else if (MainTabControl.SelectedIndex == 1)
+            {
+                MessageBox.Show("Dodavanje autora");
+            }
+            else if (MainTabControl.SelectedIndex == 2)
+            {
+                MessageBox.Show("Dodavanje knjige");
+            }
+        }
+
     }
 }
