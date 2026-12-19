@@ -79,6 +79,7 @@ namespace WpfClient
             // Prikaz knjiga
             KnjigaDAO knjigaDAO = new KnjigaDAO();
             KnjigeDataGrid.ItemsSource = knjigaDAO.GetAll();
+
         }
         private void Posetioci_Click(object sender, RoutedEventArgs e)
         {
