@@ -1,0 +1,62 @@
+﻿<Window x:Class="WpfClient.Views.DodavanjeKnjigeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfClient.Views"
+        mc:Ignorable="d"
+        Title="Dodavanje knjige" Width="420" SizeToContent="Height" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" Background="White">
+
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="25"/>
+            <Setter Property="Margin" Value="0,4"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+
+
+    <StackPanel Margin="18">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="170"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <TextBlock Grid.Row ="0" Text="ISBN:"/>
+            <TextBox Grid.Row="0" Grid.Column="1" x:Name="ISBNTextBox" TextChanged="Unos_Promenjen"/>
+
+            <TextBlock Grid.Row="1" Text="Naziv:"/>
+            <TextBox Grid.Row="1" Grid.Column="1" x:Name="NazivTextBox" TextChanged="Unos_Promenjen"/>
+
+            <TextBlock Grid.Row="2" Text="Zanr:"/>
+            <TextBox Grid.Row="2" Grid.Column="1" x:Name="ZanrTextBox" TextChanged="Unos_Promenjen"/>
+
+            <TextBlock Grid.Row="3" Text="Godina:"/>
+            <TextBox Grid.Row="3" Grid.Column="1" x:Name="GodinaTextBox" TextChanged="Unos_Promenjen"/>
+
+            <TextBlock Grid.Row="4" Text="Cena:"/>
+            <TextBox Grid.Row="4" Grid.Column="1" x:Name="CenaTextBox" TextChanged="Unos_Promenjen"/>
+
+            <TextBlock Grid.Row="5" Text="Broj strana:"/>
+            <TextBox Grid.Row="5" Grid.Column="1" x:Name="BrojStranaTextBox" TextChanged="Unos_Promenjen"/>
+        </Grid>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,18,0,0">
+            <Button Content="Odustani" Width="85" Height="28" Margin="0,0,8,0" IsCancel="True"/>
+            <Button x:Name="PotvrdiButton" Content="Potvrdi" Width="110" Height="30" Margin="5" IsEnabled="False" Click="Potvrdi_Click"/>
+        </StackPanel>
+    </StackPanel>
+</Window>
