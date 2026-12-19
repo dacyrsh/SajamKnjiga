@@ -38,5 +38,8 @@
                 </Grid>
             </TabItem>
         </TabControl>
+        <StatusBar Grid.Row="3">
+            <TextBlock Text="Sajam knjiga"/>
+        </StatusBar>
     </Grid>
 </Window>
