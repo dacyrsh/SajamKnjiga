@@ -100,8 +100,8 @@ namespace WpfClient
 
                 PosetilacDTO dto = new PosetilacDTO(posetilac, adresa);
 
-            UcitajPosetioce();
-            
+                UcitajPosetioce();
+            }
         }
         private void Posetioci_Click(object sender, RoutedEventArgs e)
         {
