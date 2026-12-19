@@ -163,5 +163,12 @@ namespace WpfClient
                 ApplicationStatusText.Text = $"Sajam knjiga - {selectedTab.Header}";
             }
         }
+      
+        private void Search_Click(object sender, RoutedEventArgs e)
+        {
+            string tekst = SearchTextBox.Text;
+
+            MessageBox.Show($"Pretraga: {tekst}");
+        }
     }
 }

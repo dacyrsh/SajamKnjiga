@@ -142,9 +142,83 @@
             </MenuItem>
         </Menu>
         <ToolBar Grid.Row="1">
-            <Button Content="Dodaj"/>
-            <Button Content="Izmeni"/>
-            <Button Content="Obrisi"/>
+            <!-- DODAJ -->
+            <Button Command="{x:Static local:MainWindow.NewCommand}"
+            ToolTip="Dodaj novi entitet"
+            Width="35"
+            Height="30">
+                <Viewbox Width="18" Height="18">
+                    <Canvas Width="24" Height="24">
+                        <Path Data="M 12,4 L 12,20 M 4,12 L 20,12"
+                      Stroke="Green"
+                      StrokeThickness="2.5"/>
+                    </Canvas>
+                </Viewbox>
+            </Button>
+            <!-- IZMENI -->
+            <Button Command="{x:Static local:MainWindow.EditCommand}"
+            ToolTip="Izmeni oznaceni entitet"
+            Width="35"
+            Height="30">
+
+                <Viewbox Width="18" Height="18">
+                    <Canvas Width="24" Height="24">
+                        <Path Data="M 4,17 L 3,21 L 7,20 L 19,8 L 16,5 Z"
+                      Fill="Orange"
+                      Stroke="Black"
+                      StrokeThickness="1"/>
+                    </Canvas>
+                </Viewbox>
+            </Button>
+            <!-- OBRISI -->
+            <Button Command="{x:Static local:MainWindow.DeleteCommand}"
+            ToolTip="Obrisi oznaceni entitet"
+            Width="35"
+            Height="30">
+
+                <Viewbox Width="18" Height="18">
+                    <Canvas Width="24" Height="24">
+                        <Path Data="M 5,6 L 19,6 M 9,4 L 15,4"
+                      Stroke="Black"
+                      StrokeThickness="2"/>
+
+                        <Path Data="M 7,8 L 8,21 L 16,21 L 17,8 Z"
+                      Fill="Red"
+                      Stroke="Black"
+                      StrokeThickness="1"/>
+                    </Canvas>
+                </Viewbox>
+            </Button>
+            <!-- PRETRAGA -->
+            <Separator/>
+
+            <TextBox x:Name="SearchTextBox"
+             Width="180"
+             Height="25"
+             ToolTip="Unesite tekst za pretragu"/>
+
+            <Button Width="35"
+            Height="30"
+            ToolTip="Pretrazi"
+            Click="Search_Click">
+
+                <Viewbox Width="18" Height="18">
+                    <Canvas Width="24" Height="24">
+
+                        <Ellipse Width="12"
+                         Height="12"
+                         Canvas.Left="3"
+                         Canvas.Top="3"
+                         Stroke="Black"
+                         StrokeThickness="2"/>
+
+                        <Path Data="M 13,13 L 21,21"
+                      Stroke="Black"
+                      StrokeThickness="2"/>
+
+                    </Canvas>
+                </Viewbox>
+            </Button>
         </ToolBar>
         <TabControl x:Name="MainTabControl" Grid.Row="2" Margin="10" SelectionChanged="MainTabControl_SelectionChanged">
             <TabItem Header="Posetioci">
