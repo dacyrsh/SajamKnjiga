@@ -8,6 +8,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Windows.Threading;
 
 namespace WpfClient
 {
@@ -16,6 +17,8 @@ namespace WpfClient
     /// </summary>
     public partial class MainWindow : Window
     {
+        private DispatcherTimer _timer;
+
         // close
         public static readonly RoutedUICommand CloseCommand =
          new RoutedUICommand(
@@ -58,6 +61,14 @@ namespace WpfClient
             Width = SystemParameters.WorkArea.Width * 0.75;
             Height = SystemParameters.WorkArea.Height * 0.75;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
+            _timer = new DispatcherTimer();
+            _timer.Interval = TimeSpan.FromSeconds(1);
+            _timer.Tick += (sender, e) =>
+            {
+                DateTimeStatusText.Text = DateTime.Now.ToString("HH:mm:ss dd.MM.yyyy.");
+            };
+
+            _timer.Start();
         }
         private void Posetioci_Click(object sender, RoutedEventArgs e)
         {
@@ -144,6 +155,15 @@ namespace WpfClient
             prozor.Owner = this;
             prozor.Show();
         }
+
+        private void MainTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if(MainTabControl.SelectedItem is TabItem selectedTab)
+            {
+                ApplicationStatusText.Text = $"Sajam knjiga - {selectedTab.Header}";
+            }
+        }
+      
         private void Search_Click(object sender, RoutedEventArgs e)
         {
             string tekst = SearchTextBox.Text;
