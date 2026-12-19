@@ -16,12 +16,133 @@ namespace WpfClient
     /// </summary>
     public partial class MainWindow : Window
     {
+        // close
+        public static readonly RoutedUICommand CloseCommand =
+         new RoutedUICommand(
+        "Close",
+        "Close",
+        typeof(MainWindow)
+        );
+        // new
+        public static readonly RoutedUICommand NewCommand =
+        new RoutedUICommand(
+            "New",
+            "New",
+            typeof(MainWindow)
+        );
+        // save
+        public static readonly RoutedUICommand SaveCommand =
+        new RoutedUICommand(
+        "Save",
+        "Save",
+        typeof(MainWindow)
+        );
+        //edit
+        public static readonly RoutedUICommand EditCommand =
+        new RoutedUICommand(
+        "Edit",
+        "Edit",
+        typeof(MainWindow)
+        );
+        // delete
+        public static readonly RoutedUICommand DeleteCommand =
+        new RoutedUICommand(
+        "Delete",
+        "Delete",
+        typeof(MainWindow)
+    );
+
         public MainWindow()
         {
             InitializeComponent();
             Width = SystemParameters.WorkArea.Width * 0.75;
             Height = SystemParameters.WorkArea.Height * 0.75;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
+        }
+        private void Posetioci_Click(object sender, RoutedEventArgs e)
+        {
+            MainTabControl.SelectedIndex = 0;
+        }
+
+        private void Autori_Click(object sender, RoutedEventArgs e)
+        {
+            MainTabControl.SelectedIndex = 1;
+        }
+
+        private void Knjige_Click(object sender, RoutedEventArgs e)
+        {
+            MainTabControl.SelectedIndex = 2;
+        }
+        private void About_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Sajam knjiga\n" +
+                "Verzija: 1.0\n\n" +
+                "Aplikacija za upravljanje sajmom knjiga.\n\n" +
+                "Autori: Uros Medak i Milica Savic",
+                "About",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information
+            );
+        }
+        private void CloseCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            Close();
+        }
+        private void NewCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (MainTabControl.SelectedIndex == 0)
+            {
+                MessageBox.Show("Dodavanje posetioca");
+            }
+            else if (MainTabControl.SelectedIndex == 1)
+            {
+                MessageBox.Show("Dodavanje autora");
+            }
+            else if (MainTabControl.SelectedIndex == 2)
+            {
+                MessageBox.Show("Dodavanje knjige");
+            }
+        }
+        private void SaveCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            MessageBox.Show("Save komanda je pokrenuta.");
+        }
+        private void EditCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (MainTabControl.SelectedIndex == 0)
+            {
+                MessageBox.Show("Izmena posetioca");
+            }
+            else if (MainTabControl.SelectedIndex == 1)
+            {
+                MessageBox.Show("Izmena autora");
+            }
+            else if (MainTabControl.SelectedIndex == 2)
+            {
+                MessageBox.Show("Izmena knjige");
+            }
+        }
+        private void DeleteCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (MainTabControl.SelectedIndex == 0)
+            {
+                MessageBox.Show("Brisanje posetioca");
+            }
+            else if (MainTabControl.SelectedIndex == 1)
+            {
+                MessageBox.Show("Brisanje autora");
+            }
+            else if (MainTabControl.SelectedIndex == 2)
+            {
+                MessageBox.Show("Brisanje knjige");
+            }
+        }
+        private void Izdavaci_Click(object sender, RoutedEventArgs e)
+        {
+            IzdavaciWindow prozor = new IzdavaciWindow();
+
+            prozor.Owner = this;
+            prozor.Show();
         }
     }
 }
