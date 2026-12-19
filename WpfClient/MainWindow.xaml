@@ -20,6 +20,9 @@
         <KeyBinding Key="E"
             Modifiers="Control"
             Command="{x:Static local:MainWindow.EditCommand}"/>
+        <KeyBinding Key="D"
+            Modifiers="Control"
+            Command="{x:Static local:MainWindow.DeleteCommand}"/>
     </Window.InputBindings>
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static local:MainWindow.CloseCommand}"
@@ -30,6 +33,8 @@
                     Executed="SaveCommand_Executed"/>
         <CommandBinding Command="{x:Static local:MainWindow.EditCommand}"
                     Executed="EditCommand_Executed"/>
+        <CommandBinding Command="{x:Static local:MainWindow.DeleteCommand}"
+    Executed="DeleteCommand_Executed"/>
     </Window.CommandBindings>
     <Grid>
         <Grid.RowDefinitions>
@@ -108,7 +113,37 @@
                         </Viewbox>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="Delete"/>
+                <MenuItem Header="Delete" Command="{x:Static local:MainWindow.DeleteCommand}"
+          InputGestureText="Ctrl+D">
+                    <MenuItem.Icon>
+                        <Viewbox Width="16" Height="16">
+                            <Canvas Width="24" Height="24">
+
+                                <!-- Poklopac -->
+                                <Path Data="M 5,6 L 19,6"
+                      Stroke="#616161"
+                      StrokeThickness="2"/>
+
+                                <!-- Drska -->
+                                <Path Data="M 9,4 L 15,4"
+                      Stroke="#616161"
+                      StrokeThickness="2"/>
+
+                                <!-- Telo kante -->
+                                <Path Data="M 7,8 L 8,21 L 16,21 L 17,8 Z"
+                      Fill="#E53935"
+                      Stroke="#616161"
+                      StrokeThickness="1"/>
+
+                                <!-- Linije na kanti -->
+                                <Path Data="M 10,10 L 10,19 M 14,10 L 14,19"
+                      Stroke="White"
+                      StrokeThickness="1"/>
+
+                            </Canvas>
+                        </Viewbox>
+                    </MenuItem.Icon>
+                </MenuItem>
             </MenuItem>
 
             <MenuItem Header="Help">

@@ -44,6 +44,13 @@ namespace WpfClient
         "Edit",
         typeof(MainWindow)
         );
+        // delete
+        public static readonly RoutedUICommand DeleteCommand =
+        new RoutedUICommand(
+        "Delete",
+        "Delete",
+        typeof(MainWindow)
+    );
 
         public MainWindow()
         {
@@ -113,6 +120,21 @@ namespace WpfClient
             else if (MainTabControl.SelectedIndex == 2)
             {
                 MessageBox.Show("Izmena knjige");
+            }
+        }
+        private void DeleteCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            if (MainTabControl.SelectedIndex == 0)
+            {
+                MessageBox.Show("Brisanje posetioca");
+            }
+            else if (MainTabControl.SelectedIndex == 1)
+            {
+                MessageBox.Show("Brisanje autora");
+            }
+            else if (MainTabControl.SelectedIndex == 2)
+            {
+                MessageBox.Show("Brisanje knjige");
             }
         }
     }
