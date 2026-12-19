@@ -137,5 +137,12 @@ namespace WpfClient
                 MessageBox.Show("Brisanje knjige");
             }
         }
+        private void Izdavaci_Click(object sender, RoutedEventArgs e)
+        {
+            IzdavaciWindow prozor = new IzdavaciWindow();
+
+            prozor.Owner = this;
+            prozor.Show();
+        }
     }
 }

@@ -79,7 +79,7 @@
                     <MenuItem Header="Posetioci" Click="Posetioci_Click"/>
                     <MenuItem Header="Knjige" Click="Knjige_Click"/>
                     <MenuItem Header="Autori" Click="Autori_Click"/>
-                    <MenuItem Header="Izdavaci"/>
+                    <MenuItem Header="Izdavaci"  Click="Izdavaci_Click"/>
                     <MenuItem Header= "Close"  Command="{x:Static local:MainWindow.CloseCommand}"
           InputGestureText="Ctrl+C">
                         <MenuItem.Icon>
@@ -118,28 +118,19 @@
                     <MenuItem.Icon>
                         <Viewbox Width="16" Height="16">
                             <Canvas Width="24" Height="24">
-
-                                <!-- Poklopac -->
                                 <Path Data="M 5,6 L 19,6"
                       Stroke="#616161"
                       StrokeThickness="2"/>
-
-                                <!-- Drska -->
                                 <Path Data="M 9,4 L 15,4"
                       Stroke="#616161"
                       StrokeThickness="2"/>
-
-                                <!-- Telo kante -->
                                 <Path Data="M 7,8 L 8,21 L 16,21 L 17,8 Z"
                       Fill="#E53935"
                       Stroke="#616161"
                       StrokeThickness="1"/>
-
-                                <!-- Linije na kanti -->
                                 <Path Data="M 10,10 L 10,19 M 14,10 L 14,19"
                       Stroke="White"
                       StrokeThickness="1"/>
-
                             </Canvas>
                         </Viewbox>
                     </MenuItem.Icon>
