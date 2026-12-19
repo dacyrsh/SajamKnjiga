@@ -15,9 +15,9 @@ namespace WpfClient.Controllers
             return _autorDAO.GetAll();
         }
 
-        public bool PostojiLicna(string broj)
+        public bool PostojiLicna(string broj, int? izuzmiId = null)
         {
-            return _autorDAO.GetAll().Any(a => a.Licna_karta == broj);
+            return _autorDAO.GetAll().Any(a => a.Licna_karta == broj.Trim() && a.Id != izuzmiId);
         }
 
         public void Dodaj(Autor autor, Adresa adresa)
@@ -26,6 +26,39 @@ namespace WpfClient.Controllers
             autor.IDAdrese = adresa.Id;
 
             _autorDAO.Add(autor);
+        }
+
+        public Adresa? GetAdresa(int id)
+        {
+            return _adresaDAO.GetById(id);
+        }
+
+        public bool Izmeni(Autor autor, Adresa adresa)
+        {
+            Autor postojeci = _autorDAO.GetById(autor.Id);
+
+            if (postojeci == null) 
+                    return false;
+
+            Adresa? staraAdresa = GetAdresa(postojeci.IDAdrese);
+
+            if (staraAdresa == null || staraAdresa.Ulica != adresa.Ulica || staraAdresa.Broj != adresa.Broj || staraAdresa.Grad != adresa.Grad || staraAdresa.Drzava != adresa.Drzava)
+            {
+                _adresaDAO.Add(adresa);
+                postojeci.IDAdrese = adresa.Id;
+            }
+
+            postojeci.Ime = autor.Ime;
+            postojeci.Prezime = autor.Prezime;
+            postojeci.Datum = autor.Datum;
+            postojeci.Telefon = autor.Telefon;
+            postojeci.Email = autor.Email;
+            postojeci.Licna_karta = autor.Licna_karta;
+            postojeci.Godine_iskustva = autor.Godine_iskustva;
+
+
+            _autorDAO.Update(postojeci);
+            return true;
         }
     }
 }
