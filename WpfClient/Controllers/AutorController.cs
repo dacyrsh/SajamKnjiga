@@ -22,9 +22,7 @@ namespace WpfClient.Controllers
 
         public void Dodaj(Autor autor, Adresa adresa)
         {
-            _adresaDAO.Add(adresa);
-            autor.IDAdrese = adresa.Id;
-
+            autor.IDAdrese = PronadjiIliDodajAdresu(adresa);
             _autorDAO.Add(autor);
         }
 
@@ -41,11 +39,13 @@ namespace WpfClient.Controllers
                     return false;
 
             Adresa? staraAdresa = GetAdresa(postojeci.IDAdrese);
-
-            if (staraAdresa == null || staraAdresa.Ulica != adresa.Ulica || staraAdresa.Broj != adresa.Broj || staraAdresa.Grad != adresa.Grad || staraAdresa.Drzava != adresa.Drzava)
+            if(adresa == null)
             {
-                _adresaDAO.Add(adresa);
-                postojeci.IDAdrese = adresa.Id;
+                postojeci.IDAdrese = -1;
+            }
+            else if (staraAdresa == null || staraAdresa.Ulica != adresa.Ulica || staraAdresa.Broj != adresa.Broj || staraAdresa.Grad != adresa.Grad || staraAdresa.Drzava != adresa.Drzava)
+            {
+                postojeci.IDAdrese = PronadjiIliDodajAdresu(adresa);
             }
 
             postojeci.Ime = autor.Ime;
@@ -59,6 +59,24 @@ namespace WpfClient.Controllers
 
             _autorDAO.Update(postojeci);
             return true;
+        }
+
+        private int PronadjiIliDodajAdresu(Adresa adresa)
+        {
+            Adresa? postojeca = _adresaDAO.GetAll().FirstOrDefault(a =>
+                string.Equals(a.Ulica.Trim(), adresa.Ulica.Trim(), StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(a.Broj.Trim(), adresa.Broj.Trim(), StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(a.Grad.Trim(), adresa.Grad.Trim(), StringComparison.OrdinalIgnoreCase) &&
+                string.Equals(a.Drzava.Trim(), adresa.Drzava.Trim(), StringComparison.OrdinalIgnoreCase));
+
+            if(postojeca != null)
+            {
+                return postojeca.Id;
+            }
+
+            _adresaDAO.Add(adresa);
+
+            return adresa.Id;
         }
     }
 }
