@@ -5,8 +5,41 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfClient"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="SajamKnjiga" Height="600" Width="900"
+        WindowStartupLocation="CenterScreen">
     <Grid>
-
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Menu Grid.Row="0">
+            <MenuItem Header="File"/>
+            <MenuItem Header="Edit"/>
+            <MenuItem Header="Help"/>
+        </Menu>
+        <ToolBar Grid.Row="1">
+            <Button Content="Dodaj"/>
+            <Button Content="Izmeni"/>
+            <Button Content="Obrisi"/>
+        </ToolBar>
+        <TabControl Grid.Row="2" Margin="10">
+            <TabItem Header="Posetioci">
+                <Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Autori">
+                <Grid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Knjige">
+                <Grid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+        <StatusBar Grid.Row="3">
+            <TextBlock Text="Sajam knjiga"/>
+        </StatusBar>
     </Grid>
 </Window>
