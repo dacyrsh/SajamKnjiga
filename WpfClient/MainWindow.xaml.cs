@@ -75,6 +75,10 @@ namespace WpfClient
             // Prikaz autora
             AutorDAO autorDAO = new AutorDAO();
             AutoriDataGrid.ItemsSource = autorDAO.GetAll();
+
+            // Prikaz knjiga
+            KnjigaDAO knjigaDAO = new KnjigaDAO();
+            KnjigeDataGrid.ItemsSource = knjigaDAO.GetAll();
         }
         private void Posetioci_Click(object sender, RoutedEventArgs e)
         {
