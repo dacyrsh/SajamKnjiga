@@ -34,7 +34,7 @@
             </MenuItem>
 
             <MenuItem Header="Help">
-                <MenuItem Header="About"/>
+                <MenuItem Header="About" Click="About_Click"/>
             </MenuItem>
         </Menu>
         <ToolBar Grid.Row="1">

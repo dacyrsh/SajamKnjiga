@@ -41,5 +41,16 @@ namespace WpfClient
         {
             MainTabControl.SelectedIndex = 2;
         }
+        private void About_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show("Sajam knjiga\n" +
+                "Verzija: 1.0\n\n" +
+                "Aplikacija za upravljanje sajmom knjiga.\n\n" +
+                "Autori: Uros Medak i Milica Savic",
+                "About",
+                MessageBoxButton.OK,
+                MessageBoxImage.Information
+            );
+        }
     }
 }
