@@ -19,5 +19,10 @@
             <MenuItem Header="Edit"/>
             <MenuItem Header="Help"/>
         </Menu>
+        <ToolBar Grid.Row="1">
+            <Button Content="Dodaj"/>
+            <Button Content="Izmeni"/>
+            <Button Content="Obrisi"/>
+        </ToolBar>
     </Grid>
 </Window>
