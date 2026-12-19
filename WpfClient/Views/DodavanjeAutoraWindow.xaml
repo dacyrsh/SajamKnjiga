@@ -6,7 +6,46 @@
         xmlns:local="clr-namespace:WpfClient.Views"
         mc:Ignorable="d"
         Title="DodavanjeAutoraWindow" Height="450" Width="800">
-    <Grid>
-        
-    </Grid>
+    <StackPanel Margin="20">
+        <UniformGrid Columns="2">
+            <TextBlock Text="Ime:"/>
+            <TextBox x:Name="ImeTextBox" TextChanged="Unos_Promenjen"/>
+
+            <TextBlock Text="Prezime:"/>
+            <TextBox x:Name="PrezimeTextBox" TextChanged="Unos_Promenjen"/>
+
+            <TextBlock Text="Datum rodjenja:"/>
+            <DatePicker x:Name="DatumDatePicker" Margin="4" SelectedDateChanged="Datum_Promenjen"/>
+
+            <TextBlock Text="Telefon:"/>
+            <TextBox x:Name="TelefonTextBox" TextChanged="Unos_Promenjen"/>
+
+            <TextBlock Text="E-mail:"/>
+            <TextBox x:Name="EmailTextBox" TextChanged="Unos_Promenjen"/>
+
+            <TextBlock Text="Broj licne karte:"/>
+            <TextBox x:Name="LicnaKartaTextBox" TextChanged="Unos_Promenjen"/>
+
+            <TextBlock Text="Godine iskustva:"/>
+            <TextBox x:Name="IskustvoTextBox" TextChanged="Unos_Promenjen"/>
+
+            <TextBlock Text="Ulica"/>
+            <TextBox x:Name="UlicaTextBox" TextChanged="Unos_Promenjen"/>
+
+            <TextBlock Text="Broj:"/>
+            <TextBox x:Name="BrojTextBox" TextChanged="Unos_Promenjen"/>
+
+            <TextBlock Text="Grad:"/>
+            <TextBox x:Name="GradTextBox" TextChanged="Unos_Promenjen"/>
+
+            <TextBlock Text="Drzava:"/>
+            <TextBox x:Name="DrzavaTextBox" TextChanged="Unos_Promenjen"/>
+        </UniformGrid>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,20,0,0">
+            <Button x:Name="PotvrdiButton" Content="Potvrdi" Width="110" Height="30" Margin="5" IsEnabled="False" Click="Potvrdi_Click"/>
+
+            <Button Content="Odustani" Width="110" Height="30" Margin="5" IsCancel="True"/>
+        </StackPanel>
+    </StackPanel>
 </Window>

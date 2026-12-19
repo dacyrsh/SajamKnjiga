@@ -10,6 +10,8 @@ using System.Windows.Navigation;
 using System.Windows.Shapes;
 using System.Windows.Threading;
 using Core.DAO;
+using WpfClient.Controllers;
+using WpfClient.Views;
 
 namespace WpfClient
 {
@@ -19,6 +21,7 @@ namespace WpfClient
     public partial class MainWindow : Window
     {
         private DispatcherTimer _timer;
+        private readonly AutorController _autorController = new();
 
         // close
         public static readonly RoutedUICommand CloseCommand =
@@ -73,8 +76,7 @@ namespace WpfClient
             _timer.Start();
 
             // Prikaz autora
-            AutorDAO autorDAO = new AutorDAO();
-            AutoriDataGrid.ItemsSource = autorDAO.GetAll();
+            AutoriDataGrid.ItemsSource = _autorController.GetAll();
 
             // Prikaz knjiga
             KnjigaDAO knjigaDAO = new KnjigaDAO();
@@ -117,7 +119,13 @@ namespace WpfClient
             }
             else if (MainTabControl.SelectedIndex == 1)
             {
-                MessageBox.Show("Dodavanje autora");
+                DodavanjeAutoraWindow prozor = new DodavanjeAutoraWindow(_autorController);
+                prozor.Owner = this;
+
+                if(prozor.ShowDialog() == true)
+                {
+                    AutoriDataGrid.Items.Refresh();
+                }
             }
             else if (MainTabControl.SelectedIndex == 2)
             {
