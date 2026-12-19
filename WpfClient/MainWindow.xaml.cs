@@ -23,5 +23,9 @@ namespace WpfClient
             Height = SystemParameters.WorkArea.Height * 0.75;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
         }
+        private void Close_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
     }
 }

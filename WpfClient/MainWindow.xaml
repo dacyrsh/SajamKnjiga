@@ -24,7 +24,7 @@
                     <MenuItem Header="Knjige"/>
                     <MenuItem Header="Autori"/>
                     <MenuItem Header="Izdavaci"/>
-                    <MenuItem Header="Close"/>
+                    <MenuItem Header= "Close" Click="Close_Click"/>
                 </MenuItem>
             </MenuItem>
 
