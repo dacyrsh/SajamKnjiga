@@ -34,7 +34,19 @@
                     <MenuItem Header="Autori" Click="Autori_Click"/>
                     <MenuItem Header="Izdavaci"/>
                     <MenuItem Header= "Close"  Command="{x:Static local:MainWindow.CloseCommand}"
-          InputGestureText="Ctrl+Q"/>
+          InputGestureText="Ctrl+Q">
+                        <MenuItem.Icon>
+                            <Viewbox Width="16" Height="16">
+                                <Canvas Width="24" Height="24">
+                                    <Path Data="M 5,5 L 19,19 M 19,5 L 5,19"
+                      Stroke="#D32F2F"
+                      StrokeThickness="2.5"
+                      StrokeStartLineCap="Round"
+                      StrokeEndLineCap="Round"/>
+                                </Canvas>
+                            </Viewbox>
+                        </MenuItem.Icon>
+                    </MenuItem>
                 </MenuItem>
             </MenuItem>
 
