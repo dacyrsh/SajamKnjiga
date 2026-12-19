@@ -144,5 +144,11 @@ namespace WpfClient
             prozor.Owner = this;
             prozor.Show();
         }
+        private void Search_Click(object sender, RoutedEventArgs e)
+        {
+            string tekst = SearchTextBox.Text;
+
+            MessageBox.Show($"Pretraga: {tekst}");
+        }
     }
 }
