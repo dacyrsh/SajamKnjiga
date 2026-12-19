@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfClient.Views"
         mc:Ignorable="d"
-        Title="Izmena autora" Width="500" MinHeight="460" SizeToContent="Height" WindowStartupLocation="CenterOwner" ResizeMode="CanResize" Background="White">
+        Title="Izmena autora" Width="700" MinHeight="460" SizeToContent="Height" WindowStartupLocation="CenterOwner" ResizeMode="CanResize" Background="White">
 
     <Window.Resources>
         <Style TargetType="TextBlock">
@@ -90,7 +90,7 @@
                         <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN1}" Width="125"/>
                         <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="*"/>
                         <DataGridTextColumn Header="Zanr" Binding="{Binding Zanr}" Width="110"/>
-                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding Godina_izdanja}" Width="140"/>
+                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding Godina_izdanja}" Width="150"/>
                     </DataGrid.Columns>
                 </DataGrid>
             </Grid>
