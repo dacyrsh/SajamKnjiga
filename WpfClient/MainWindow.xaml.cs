@@ -228,7 +228,25 @@ namespace WpfClient
             }
             else if (MainTabControl.SelectedIndex == 2)
             {
-                MessageBox.Show("Brisanje knjige");
+                if(KnjigeDataGrid.SelectedItem is Knjiga knjiga)
+                {
+                    MessageBoxResult rezultat = MessageBox.Show(this, $"Da li ste sigurni da zelite da obrisete knjigu {knjiga.Naziv}?", "Brisanje knjige"
+                        , MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
+
+                    if (rezultat == MessageBoxResult.Yes)
+                    {
+                        if (_knjigaController.Obrisi(knjiga.Id, _autorController))
+                        {
+                            AutoriDataGrid.Items.Refresh();
+                            KnjigeDataGrid.Items.Refresh();
+                            UcitajPosetioce();
+                        }
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Morate prvo izabrati knjigu koju zelite obrisati!");
+                }
             }
         }
         private void Izdavaci_Click(object sender, RoutedEventArgs e)
