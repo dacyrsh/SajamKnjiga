@@ -207,7 +207,24 @@ namespace WpfClient
             }
             else if (MainTabControl.SelectedIndex == 1)
             {
-                MessageBox.Show("Brisanje autora");
+                if(AutoriDataGrid.SelectedItem is Autor autor)
+                {
+                    MessageBoxResult rezultat = MessageBox.Show(this, $"Da li ste sigurni da zelite da obrisete autora {autor.Ime} {autor.Prezime}?", "Brisanje autora"
+                        , MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No);
+
+                    if(rezultat == MessageBoxResult.Yes)
+                    {
+                        if(_autorController.Obrisi(autor.Id, _knjigaController))
+                        {
+                            AutoriDataGrid.Items.Refresh();
+                            KnjigeDataGrid.Items.Refresh();
+                        }
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Prvo morate izabrati kog autora zelite da obrisete! :c");
+                }
             }
             else if (MainTabControl.SelectedIndex == 2)
             {

@@ -35,5 +35,18 @@ namespace WpfClient.Controllers
         {
             return _knjigaDAO.GetAll().Where(k => autor.IDNapisanih_knjiga.Contains(k.Id)).ToList();
         }
+
+        public void UkloniAutora(int autorId)
+        {
+            foreach(Knjiga knjiga in _knjigaDAO.GetAll())
+            {
+                if(knjiga.IDAutora.Contains(autorId))
+                {
+                    knjiga.IDAutora.RemoveAll(id => id == autorId);
+
+                    _knjigaDAO.Update(knjiga);
+                }
+            }
+        }
     }
 }
