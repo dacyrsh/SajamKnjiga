@@ -15,9 +15,27 @@
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
         <Menu Grid.Row="0">
-            <MenuItem Header="File"/>
-            <MenuItem Header="Edit"/>
-            <MenuItem Header="Help"/>
+            <MenuItem Header="File">
+                <MenuItem Header="New"/>
+                <MenuItem Header="Save"/>
+
+                <MenuItem Header="Open">
+                    <MenuItem Header="Posetioci"/>
+                    <MenuItem Header="Knjige"/>
+                    <MenuItem Header="Autori"/>
+                    <MenuItem Header="Izdavaci"/>
+                    <MenuItem Header="Close"/>
+                </MenuItem>
+            </MenuItem>
+
+            <MenuItem Header="Edit">
+                <MenuItem Header="Edit"/>
+                <MenuItem Header="Delete"/>
+            </MenuItem>
+
+            <MenuItem Header="Help">
+                <MenuItem Header="About"/>
+            </MenuItem>
         </Menu>
         <ToolBar Grid.Row="1">
             <Button Content="Dodaj"/>
