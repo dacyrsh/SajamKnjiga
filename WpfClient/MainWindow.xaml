@@ -14,12 +14,17 @@
         <KeyBinding Key="N"
                 Modifiers="Control"
                 Command="{x:Static local:MainWindow.NewCommand}"/>
+        <KeyBinding Key="S"
+            Modifiers="Control"
+            Command="{x:Static local:MainWindow.SaveCommand}"/>
     </Window.InputBindings>
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static local:MainWindow.CloseCommand}"
                     Executed="CloseCommand_Executed"/>
         <CommandBinding Command="{x:Static local:MainWindow.NewCommand}"
                     Executed="NewCommand_Executed"/>
+        <CommandBinding Command="{x:Static local:MainWindow.SaveCommand}"
+                    Executed="SaveCommand_Executed"/>
     </Window.CommandBindings>
     <Grid>
         <Grid.RowDefinitions>
@@ -44,7 +49,21 @@
                         </Viewbox>
                     </MenuItem.Icon>
                 </MenuItem>
-                <MenuItem Header="Save"/>
+                <MenuItem Header="Save" Command="{x:Static local:MainWindow.SaveCommand}"
+          InputGestureText="Ctrl+S">
+                    <MenuItem.Icon>
+                        <Viewbox Width="16" Height="16">
+                            <Canvas Width="24" Height="24">
+                                <Path Data="M 4,3 L 18,3 L 21,6 L 21,21 L 3,21 L 3,3 Z"
+                      Fill="#1976D2"/>
+                                <Path Data="M 7,3 L 17,3 L 17,10 L 7,10 Z"
+                      Fill="White"/>
+                                <Path Data="M 7,14 L 17,14 L 17,21 L 7,21 Z"
+                      Fill="White"/>
+                            </Canvas>
+                        </Viewbox>
+                    </MenuItem.Icon>
+                </MenuItem>
 
                 <MenuItem Header="Open">
                     <MenuItem Header="Posetioci" Click="Posetioci_Click"/>

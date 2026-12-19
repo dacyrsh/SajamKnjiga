@@ -16,18 +16,28 @@ namespace WpfClient
     /// </summary>
     public partial class MainWindow : Window
     {
+        // close
         public static readonly RoutedUICommand CloseCommand =
          new RoutedUICommand(
         "Close",
         "Close",
         typeof(MainWindow)
         );
+        // new
         public static readonly RoutedUICommand NewCommand =
         new RoutedUICommand(
             "New",
             "New",
             typeof(MainWindow)
         );
+        // save
+        public static readonly RoutedUICommand SaveCommand =
+        new RoutedUICommand(
+        "Save",
+        "Save",
+        typeof(MainWindow)
+        );
+
         public MainWindow()
         {
             InitializeComponent();
@@ -79,6 +89,9 @@ namespace WpfClient
                 MessageBox.Show("Dodavanje knjige");
             }
         }
-
+        private void SaveCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            MessageBox.Show("Save komanda je pokrenuta.");
+        }
     }
 }
