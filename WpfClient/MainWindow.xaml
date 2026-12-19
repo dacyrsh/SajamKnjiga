@@ -7,6 +7,15 @@
         mc:Ignorable="d"
         Title="SajamKnjiga" Height="600" Width="900"
         WindowStartupLocation="CenterScreen">
+    <Window.InputBindings>
+        <KeyBinding Key="Q"
+                Modifiers="Control"
+                Command="{x:Static local:MainWindow.CloseCommand}"/>
+    </Window.InputBindings>
+    <Window.CommandBindings>
+        <CommandBinding Command="{x:Static local:MainWindow.CloseCommand}"
+                    Executed="CloseCommand_Executed"/>
+    </Window.CommandBindings>
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -24,7 +33,8 @@
                     <MenuItem Header="Knjige" Click="Knjige_Click"/>
                     <MenuItem Header="Autori" Click="Autori_Click"/>
                     <MenuItem Header="Izdavaci"/>
-                    <MenuItem Header= "Close" Click="Close_Click"/>
+                    <MenuItem Header= "Close"  Command="{x:Static local:MainWindow.CloseCommand}"
+          InputGestureText="Ctrl+Q"/>
                 </MenuItem>
             </MenuItem>
 

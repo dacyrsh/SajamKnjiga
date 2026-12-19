@@ -16,16 +16,19 @@ namespace WpfClient
     /// </summary>
     public partial class MainWindow : Window
     {
+        // zatvaranje preko precice Ctrl+Q
+        public static readonly RoutedUICommand CloseCommand =
+         new RoutedUICommand(
+        "Close",
+        "Close",
+        typeof(MainWindow)
+    );
         public MainWindow()
         {
             InitializeComponent();
             Width = SystemParameters.WorkArea.Width * 0.75;
             Height = SystemParameters.WorkArea.Height * 0.75;
             WindowStartupLocation = WindowStartupLocation.CenterScreen;
-        }
-        private void Close_Click(object sender, RoutedEventArgs e)
-        {
-            Close();
         }
         private void Posetioci_Click(object sender, RoutedEventArgs e)
         {
@@ -51,6 +54,10 @@ namespace WpfClient
                 MessageBoxButton.OK,
                 MessageBoxImage.Information
             );
+        }
+        private void CloseCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            Close();
         }
     }
 }
