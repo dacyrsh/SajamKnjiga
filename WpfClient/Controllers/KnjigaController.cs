@@ -38,7 +38,7 @@ namespace WpfClient.Controllers
 
         public void UkloniAutora(int autorId)
         {
-            foreach(Knjiga knjiga in _knjigaDAO.GetAll())
+            foreach(Knjiga knjiga in _knjigaDAO.GetAll().ToList())
             {
                 if(knjiga.IDAutora.Contains(autorId))
                 {
@@ -71,7 +71,7 @@ namespace WpfClient.Controllers
         {
             IzdavacDAO _izdavacDAO = new IzdavacDAO();
 
-            foreach(Izdavac izdavac in _izdavacDAO.GetAll())
+            foreach(Izdavac izdavac in _izdavacDAO.GetAll().ToList())
             {
                 if(izdavac.Knjige.Contains(knjiga.Id) || izdavac.Id == knjiga.IDIzdavaca)
                 {
@@ -103,7 +103,7 @@ namespace WpfClient.Controllers
                 kupovinaDAO.Remove(kupovina.Id);
             }
 
-            foreach(Posetilac posetilac in posetilacDAO.GetAll())
+            foreach(Posetilac posetilac in posetilacDAO.GetAll().ToList())
             {
                 bool promenjenaListaZelja = posetilac.Lista_zelja.RemoveAll(id => id == knjigaId) > 0;
 

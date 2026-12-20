@@ -90,7 +90,7 @@ namespace WpfClient.Controllers
 
             IzdavacDAO _izdavacDAO = new IzdavacDAO();
 
-            foreach(Izdavac izdavac in _izdavacDAO.GetAll())
+            foreach(Izdavac izdavac in _izdavacDAO.GetAll().ToList())
             {
                 bool promenjen = false;
 
@@ -119,7 +119,7 @@ namespace WpfClient.Controllers
 
         public void UkloniKnjigu(int knjigaId)
         {
-            foreach(Autor autor in _autorDAO.GetAll())
+            foreach(Autor autor in _autorDAO.GetAll().ToList())
             {
                 if (autor.IDNapisanih_knjiga.Contains(knjigaId))
                 {
