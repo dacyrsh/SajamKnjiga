@@ -73,7 +73,12 @@ namespace WpfClient
         "About",
         typeof(MainWindow)
     );
-
+        public static readonly RoutedUICommand PosetiociCommand =
+        new RoutedUICommand(
+        "Posetioci",
+        "Posetioci",
+        typeof(MainWindow)
+    );
         public MainWindow()
         {
             InitializeComponent();
@@ -301,7 +306,6 @@ namespace WpfClient
                 ApplicationStatusText.Text = $"Sajam knjiga - {selectedTab.Header}";
             }
         }
-      
         private void Search_Click(object sender, RoutedEventArgs e)
         {
             string tekst = SearchTextBox.Text;
@@ -319,6 +323,10 @@ namespace WpfClient
                 posetiociDTO.Add(dto);
             }
             PosetiociDataGrid.ItemsSource = posetiociDTO;
+        }
+        private void PosetiociCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            MainTabControl.SelectedIndex = 0;
         }
     }
 }

@@ -25,6 +25,9 @@
             Command="{x:Static local:MainWindow.DeleteCommand}"/>
         <KeyBinding Key="F1"
             Command="{x:Static local:MainWindow.AboutCommand}"/>
+        <KeyBinding Key="P"
+            Modifiers="Control"
+            Command="{x:Static local:MainWindow.PosetiociCommand}"/>
     </Window.InputBindings>
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static local:MainWindow.CloseCommand}"
@@ -37,9 +40,10 @@
                     Executed="EditCommand_Executed"/>
         <CommandBinding Command="{x:Static local:MainWindow.DeleteCommand}"
     Executed="DeleteCommand_Executed"/>
-        <CommandBinding
-    Command="{x:Static local:MainWindow.AboutCommand}"
+        <CommandBinding Command="{x:Static local:MainWindow.AboutCommand}"
     Executed="AboutCommand_Executed"/>
+        <CommandBinding Command="{x:Static local:MainWindow.PosetiociCommand}"
+    Executed="PosetiociCommand_Executed"/>
     </Window.CommandBindings>
     <Grid>
         <Grid.RowDefinitions>
@@ -97,7 +101,8 @@
                         </Viewbox>
                     </MenuItem.Icon>
                     <!-- POSETIOCI -->
-                    <MenuItem Header="Posetioci" Click="Posetioci_Click">
+                    <MenuItem Header="Posetioci" Command="{x:Static local:MainWindow.PosetiociCommand}"
+          InputGestureText="Ctrl+P">
                         <MenuItem.Icon>
                             <TextBlock Text="👤" FontSize="14"/>
                         </MenuItem.Icon>
