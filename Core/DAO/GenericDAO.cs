@@ -66,5 +66,9 @@ namespace Core.DAO
         {
             return _objs.Find(obj => obj.Id == id);
         }
+        public void Save()
+        {
+            _storage.Save(_objs);
+        }
     }
 }
