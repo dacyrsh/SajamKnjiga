@@ -219,40 +219,16 @@ namespace WpfClient
                     );
                     if (rezultat == MessageBoxResult.Yes)
                     {
-                        int idPosetioca = izabraniDTO.Id;
-
-                        KupovinaDAO kupovinaDAO = new KupovinaDAO();
-                        KnjigaDAO knjigaDAO = new KnjigaDAO();
-                        PosetilacDAO posetilacDAO = new PosetilacDAO();
-
-                        // 1. Brisanje svih kupovina posetioca
-                        var kupovine = kupovinaDAO.GetAll()
-                            .Where(k => k.IDposetioca == idPosetioca)
-                            .ToList();
-                        foreach (var kupovina in kupovine)
+                        if (_posetilacController.Obrisi(izabraniDTO.Id))
                         {
-                            kupovinaDAO.Remove(kupovina.Id);
+                            UcitajPosetioce();
+
+                            MessageBox.Show("Posetilac i njegove veze su uspesno obrisani!");
                         }
-                        // 2. Uklanjanje posetioca iz knjiga
-                        foreach (var knjiga in knjigaDAO.GetAll().ToList())
+                        else
                         {
-                            bool promenjeno = false;
-
-                            int uklonjeniKupci = knjiga.IDKupaca.RemoveAll(id => id == idPosetioca);
-                            int uklonjeneZelje = knjiga.IDZelja.RemoveAll(id => id == idPosetioca);
-
-                            if (uklonjeniKupci > 0 || uklonjeneZelje > 0)
-                            {
-                                knjigaDAO.Update(knjiga);
-                            }
+                            MessageBox.Show("Posetilac nije pronadjen!");
                         }
-                        // 3. Brisanje posetioca
-                        posetilacDAO.Remove(idPosetioca);
-
-                        // 4. Osvezavanje tabele
-                        UcitajPosetioce();
-
-                        MessageBox.Show("Posetilac i njegove veze su uspesno obrisani!");
                     }
                 }
                 else
