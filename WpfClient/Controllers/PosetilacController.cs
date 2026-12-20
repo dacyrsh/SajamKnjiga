@@ -6,11 +6,15 @@ using Core.Models;
 
 namespace WpfClient.Controllers
 {
-    internal class PosetilacController
+    public class PosetilacController
     {
         private readonly PosetilacDAO _posetilacDAO = new();
         private readonly AdresaDAO _adresaDAO = new();
 
+        public List<Adresa> GetSveAdrese()
+        {
+            return _adresaDAO.GetAll();
+        }
         public List<Posetilac> GetAll()
         {
             return _posetilacDAO.GetAll();

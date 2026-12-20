@@ -12,6 +12,7 @@ using System.Windows.Shapes;
 using System.Text.RegularExpressions;
 using Core.DAO;
 using Core.Models;
+using WpfClient.Controllers;
 
 namespace WpfClient.Views
 {
@@ -20,11 +21,12 @@ namespace WpfClient.Views
     /// </summary>
     public partial class DodajPosetiocaWindow : Window
     {
-        public DodajPosetiocaWindow()
+        private readonly PosetilacController _posetilacController;
+        public DodajPosetiocaWindow(PosetilacController posetilacController)
         {
             InitializeComponent();
-            AdresaDAO adresaDAO = new AdresaDAO();
-            AdresaComboBox.ItemsSource = adresaDAO.GetAll();
+            _posetilacController = posetilacController;
+            AdresaComboBox.ItemsSource = _posetilacController.GetSveAdrese();
         }
         private void Odustani_Click(object sender, RoutedEventArgs e)
         {
@@ -67,9 +69,7 @@ namespace WpfClient.Views
                 status,
                 0
             );
-            PosetilacDAO posetilacDAO = new PosetilacDAO();
-
-            posetilacDAO.Add(noviPosetilac);
+            _posetilacController.Dodaj(noviPosetilac);
 
             MessageBox.Show("Posetilac je uspesno dodat!");
 

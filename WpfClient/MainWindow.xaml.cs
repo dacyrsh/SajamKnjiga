@@ -125,10 +125,9 @@ namespace WpfClient
         {
             if (MainTabControl.SelectedIndex == 0)
             {
-                DodajPosetiocaWindow prozor = new DodajPosetiocaWindow();
-
+                DodajPosetiocaWindow prozor =
+                    new DodajPosetiocaWindow(_posetilacController);
                 prozor.Owner = this;
-
                 if (prozor.ShowDialog() == true)
                 {
                    UcitajPosetioce();
