@@ -182,7 +182,10 @@ namespace WpfClient
                     {
                         IzmenaPosetiocaWindow prozor = new IzmenaPosetiocaWindow(posetilac);
                         prozor.Owner = this;
-                        prozor.ShowDialog();
+                        if (prozor.ShowDialog() == true)
+                        {
+                            UcitajPosetioce();
+                        }
                     }
                 }
                 else
