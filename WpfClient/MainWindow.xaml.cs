@@ -17,6 +17,7 @@ using WpfClient.Controllers;
 using WpfClient.Views;
 using WpfClient.DTO;
 using WpfClient.Views;
+using System.Linq;
 
 namespace WpfClient
 {
@@ -88,20 +89,7 @@ namespace WpfClient
             // Prikaz knjiga
             KnjigeDataGrid.ItemsSource = _knjigaController.GetAll();
             // Prikaz posetilaca
-
-            PosetilacDAO posetilacDAO = new PosetilacDAO();
-            AdresaDAO adresaDAO = new AdresaDAO();
-
-            List<PosetilacDTO> posetilacDTO = new List<PosetilacDTO>();
-
-            foreach (var posetilac in posetilacDAO.GetAll())
-            {
-                var adresa = adresaDAO.GetById(posetilac.IDAdrese);
-
-                PosetilacDTO dto = new PosetilacDTO(posetilac, adresa);
-
-                UcitajPosetioce();
-            }
+            UcitajPosetioce();
         }
         private void Posetioci_Click(object sender, RoutedEventArgs e)
         {
@@ -231,13 +219,40 @@ namespace WpfClient
                     );
                     if (rezultat == MessageBoxResult.Yes)
                     {
-                        PosetilacDAO dao = new PosetilacDAO();
+                        int idPosetioca = izabraniDTO.Id;
 
-                        dao.Remove(izabraniDTO.Id);
+                        KupovinaDAO kupovinaDAO = new KupovinaDAO();
+                        KnjigaDAO knjigaDAO = new KnjigaDAO();
+                        PosetilacDAO posetilacDAO = new PosetilacDAO();
 
+                        // 1. Brisanje svih kupovina posetioca
+                        var kupovine = kupovinaDAO.GetAll()
+                            .Where(k => k.IDposetioca == idPosetioca)
+                            .ToList();
+                        foreach (var kupovina in kupovine)
+                        {
+                            kupovinaDAO.Remove(kupovina.Id);
+                        }
+                        // 2. Uklanjanje posetioca iz knjiga
+                        foreach (var knjiga in knjigaDAO.GetAll().ToList())
+                        {
+                            bool promenjeno = false;
+
+                            int uklonjeniKupci = knjiga.IDKupaca.RemoveAll(id => id == idPosetioca);
+                            int uklonjeneZelje = knjiga.IDZelja.RemoveAll(id => id == idPosetioca);
+
+                            if (uklonjeniKupci > 0 || uklonjeneZelje > 0)
+                            {
+                                knjigaDAO.Update(knjiga);
+                            }
+                        }
+                        // 3. Brisanje posetioca
+                        posetilacDAO.Remove(idPosetioca);
+
+                        // 4. Osvezavanje tabele
                         UcitajPosetioce();
 
-                        MessageBox.Show("Posetilac je uspesno obrisan!");
+                        MessageBox.Show("Posetilac i njegove veze su uspesno obrisani!");
                     }
                 }
                 else
