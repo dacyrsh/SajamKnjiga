@@ -221,7 +221,29 @@ namespace WpfClient
         {
             if (MainTabControl.SelectedIndex == 0)
             {
-                MessageBox.Show("Brisanje posetioca");
+                if (PosetiociDataGrid.SelectedItem is PosetilacDTO izabraniDTO)
+                {
+                    MessageBoxResult rezultat = MessageBox.Show(
+                        $"Da li ste sigurni da zelite da obrisete posetioca {izabraniDTO.Ime} {izabraniDTO.Prezime}?",
+                        "Potvrda brisanja",
+                        MessageBoxButton.YesNo,
+                        MessageBoxImage.Warning
+                    );
+                    if (rezultat == MessageBoxResult.Yes)
+                    {
+                        PosetilacDAO dao = new PosetilacDAO();
+
+                        dao.Remove(izabraniDTO.Id);
+
+                        UcitajPosetioce();
+
+                        MessageBox.Show("Posetilac je uspesno obrisan!");
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Prvo izaberite posetioca iz tabele!");
+                }
             }
             else if (MainTabControl.SelectedIndex == 1)
             {
