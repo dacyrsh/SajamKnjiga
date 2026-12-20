@@ -133,20 +133,6 @@ namespace WpfClient
             // Prikaz posetilaca
             UcitajPosetioce();
         }
-        private void Posetioci_Click(object sender, RoutedEventArgs e)
-        {
-            MainTabControl.SelectedIndex = 0;
-        }
-
-        private void Autori_Click(object sender, RoutedEventArgs e)
-        {
-            MainTabControl.SelectedIndex = 1;
-        }
-
-        private void Knjige_Click(object sender, RoutedEventArgs e)
-        {
-            MainTabControl.SelectedIndex = 2;
-        }
         private void AboutCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             MessageBox.Show("Sajam knjiga\n" +
@@ -327,14 +313,6 @@ namespace WpfClient
                 }
             }
         }
-        private void Izdavaci_Click(object sender, RoutedEventArgs e)
-        {
-            IzdavaciWindow prozor = new IzdavaciWindow();
-
-            prozor.Owner = this;
-            prozor.Show();
-        }
-
         private void MainTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if(MainTabControl.SelectedItem is TabItem selectedTab)
