@@ -29,8 +29,11 @@
             Modifiers="Control"
             Command="{x:Static local:MainWindow.PosetiociCommand}"/>
         <KeyBinding Key="A"
-            Modifiers="Control+Shift"
+            Modifiers="Control"
             Command="{x:Static local:MainWindow.AutoriCommand}"/>
+        <KeyBinding Key="K"
+            Modifiers="Ctrl"
+            Command="{x:Static local:MainWindow.KnjigeCommand}"/>
     </Window.InputBindings>
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static local:MainWindow.CloseCommand}"
@@ -49,6 +52,8 @@
     Executed="PosetiociCommand_Executed"/>
         <CommandBinding Command="{x:Static local:MainWindow.AutoriCommand}"
     Executed="AutoriCommand_Executed"/>
+        <CommandBinding Command="{x:Static local:MainWindow.KnjigeCommand}"
+    Executed="KnjigeCommand_Executed"/>
     </Window.CommandBindings>
     <Grid>
         <Grid.RowDefinitions>
@@ -113,14 +118,15 @@
                         </MenuItem.Icon>
                     </MenuItem>
                     <!-- KNJIGE -->
-                    <MenuItem Header="Knjige" Click="Knjige_Click">
+                    <MenuItem Header="Knjige" Command="{x:Static local:MainWindow.KnjigeCommand}"
+          InputGestureText="Ctrl+K">
                         <MenuItem.Icon>
                             <TextBlock Text="📖" FontSize="14"/>
                         </MenuItem.Icon>
                     </MenuItem>
                     <!-- AUTORI -->
                     <MenuItem Header="Autori" Command="{x:Static local:MainWindow.AutoriCommand}"
-          InputGestureText="Ctrl+Shift+A">
+          InputGestureText="Ctrl+A">
                         <MenuItem.Icon>
                             <TextBlock Text="✍" FontSize="14"/>
                         </MenuItem.Icon>

@@ -67,22 +67,32 @@ namespace WpfClient
         "Delete",
         typeof(MainWindow)
     );
+        // about
         public static readonly RoutedUICommand AboutCommand =
         new RoutedUICommand(
         "About",
         "About",
         typeof(MainWindow)
     );
+        // posetioci
         public static readonly RoutedUICommand PosetiociCommand =
         new RoutedUICommand(
         "Posetioci",
         "Posetioci",
         typeof(MainWindow)
     );
+        // autori
         public static readonly RoutedUICommand AutoriCommand =
         new RoutedUICommand(
         "Autori",
         "Autori",
+        typeof(MainWindow)
+    );
+        // knjige
+        public static readonly RoutedUICommand KnjigeCommand =
+        new RoutedUICommand(
+        "Knjige",
+        "Knjige",
         typeof(MainWindow)
     );
         public MainWindow()
@@ -337,6 +347,10 @@ namespace WpfClient
         private void AutoriCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             MainTabControl.SelectedIndex = 1;
+        }
+        private void KnjigeCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            MainTabControl.SelectedIndex = 2;
         }
     }
 }
