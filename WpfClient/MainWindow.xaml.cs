@@ -143,9 +143,15 @@ namespace WpfClient
         private void AboutCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             MessageBox.Show("Sajam knjiga\n" +
-                "Verzija: 1.0\n\n" +
+                "Verzija: 1.2\n\n" +
                 "Aplikacija za upravljanje sajmom knjiga.\n\n" +
-                "Autori: Uros Medak i Milica Savic",
+                "Autori:\n\n" +
+                "Uros Medak\n" +
+                "Student Fakulteta tehnickih nauka u Novom Sadu zainteresovan za programiranje i razvoj informacionih sistema.\n" +
+                "Na projektu Sajam knjiga radio je na funkcionalnostima vezanim za autore, adrese i knjige.\n\n"+
+                "Milica Savic\n" +
+                "Studentkinja Fakulteta tehnickih nauka u Novom Sadu zainteresovana za razvoj softvera i rad sa bazama podataka.\n" +
+                "Na projektu Sajam knjiga bavila se implementacijom funkcionalnosti za posetioce, izdavace i kupovine.\n" ,
                 "About",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information
