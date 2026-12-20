@@ -173,7 +173,29 @@
             </MenuItem>
 
             <MenuItem Header="Help">
-                <MenuItem Header="About" Click="About_Click"/>
+                <MenuItem Header="About" Click="About_Click">
+                <MenuItem.Icon>
+                    <Viewbox Width="16" Height="16">
+                        <Canvas Width="24" Height="24">
+
+                            <!-- Krug -->
+                            <Ellipse Width="20"
+                             Height="20"
+                             Canvas.Left="2"
+                             Canvas.Top="2"
+                             Fill="#1976D2"/>
+
+                            <!-- Slovo i -->
+                            <TextBlock Text="i"
+                               Foreground="White"
+                               FontSize="17"
+                               FontWeight="Bold"
+                               Canvas.Left="10"
+                               Canvas.Top="2"/>
+                        </Canvas>
+                    </Viewbox>
+                </MenuItem.Icon>
+            </MenuItem>
             </MenuItem>
         </Menu>
         <ToolBar Grid.Row="1">
