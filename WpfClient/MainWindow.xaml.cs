@@ -30,6 +30,7 @@ namespace WpfClient
         private readonly AutorController _autorController = new();
 
         private readonly KnjigaController _knjigaController = new();
+        private readonly PosetilacController _posetilacController = new();
 
         // close
         public static readonly RoutedUICommand CloseCommand =
@@ -124,10 +125,9 @@ namespace WpfClient
         {
             if (MainTabControl.SelectedIndex == 0)
             {
-                DodajPosetiocaWindow prozor = new DodajPosetiocaWindow();
-
+                DodajPosetiocaWindow prozor =
+                    new DodajPosetiocaWindow(_posetilacController);
                 prozor.Owner = this;
-
                 if (prozor.ShowDialog() == true)
                 {
                    UcitajPosetioce();
@@ -168,7 +168,7 @@ namespace WpfClient
                     Posetilac posetilac = posetilacDAO.GetById(izabraniDTO.Id);
                     if (posetilac != null)
                     {
-                        IzmenaPosetiocaWindow prozor = new IzmenaPosetiocaWindow(posetilac);
+                        IzmenaPosetiocaWindow prozor = new IzmenaPosetiocaWindow(posetilac, _posetilacController);
                         prozor.Owner = this;
                         if (prozor.ShowDialog() == true)
                         {
@@ -219,40 +219,16 @@ namespace WpfClient
                     );
                     if (rezultat == MessageBoxResult.Yes)
                     {
-                        int idPosetioca = izabraniDTO.Id;
-
-                        KupovinaDAO kupovinaDAO = new KupovinaDAO();
-                        KnjigaDAO knjigaDAO = new KnjigaDAO();
-                        PosetilacDAO posetilacDAO = new PosetilacDAO();
-
-                        // 1. Brisanje svih kupovina posetioca
-                        var kupovine = kupovinaDAO.GetAll()
-                            .Where(k => k.IDposetioca == idPosetioca)
-                            .ToList();
-                        foreach (var kupovina in kupovine)
+                        if (_posetilacController.Obrisi(izabraniDTO.Id))
                         {
-                            kupovinaDAO.Remove(kupovina.Id);
+                            UcitajPosetioce();
+
+                            MessageBox.Show("Posetilac i njegove veze su uspesno obrisani!");
                         }
-                        // 2. Uklanjanje posetioca iz knjiga
-                        foreach (var knjiga in knjigaDAO.GetAll().ToList())
+                        else
                         {
-                            bool promenjeno = false;
-
-                            int uklonjeniKupci = knjiga.IDKupaca.RemoveAll(id => id == idPosetioca);
-                            int uklonjeneZelje = knjiga.IDZelja.RemoveAll(id => id == idPosetioca);
-
-                            if (uklonjeniKupci > 0 || uklonjeneZelje > 0)
-                            {
-                                knjigaDAO.Update(knjiga);
-                            }
+                            MessageBox.Show("Posetilac nije pronadjen!");
                         }
-                        // 3. Brisanje posetioca
-                        posetilacDAO.Remove(idPosetioca);
-
-                        // 4. Osvezavanje tabele
-                        UcitajPosetioce();
-
-                        MessageBox.Show("Posetilac i njegove veze su uspesno obrisani!");
                     }
                 }
                 else
@@ -328,17 +304,15 @@ namespace WpfClient
         }
         private void UcitajPosetioce()
         {
-            PosetilacDAO posetilacDAO = new PosetilacDAO();
-            AdresaDAO adresaDAO = new AdresaDAO();
+            List<PosetilacDTO> posetiociDTO = new List<PosetilacDTO>();
 
-            List<PosetilacDTO> posetilacDTO = new List<PosetilacDTO>();
-            foreach (var posetilac in posetilacDAO.GetAll())
+            foreach (var posetilac in _posetilacController.GetAll())
             {
-                var adresa = adresaDAO.GetById(posetilac.IDAdrese);
+                var adresa = _posetilacController.GetAdresa(posetilac.IDAdrese);
                 PosetilacDTO dto = new PosetilacDTO(posetilac, adresa);
-                posetilacDTO.Add(dto);
+                posetiociDTO.Add(dto);
             }
-            PosetiociDataGrid.ItemsSource = posetilacDTO;
+            PosetiociDataGrid.ItemsSource = posetiociDTO;
         }
     }
 }
