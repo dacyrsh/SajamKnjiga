@@ -13,14 +13,12 @@
         <TabControl>
             <!-- TAB INFORMACIJE -->
             <TabItem Header="Informacije">
-
                 <Grid Margin="15">
-
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="160"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-
+                    
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
@@ -40,7 +38,8 @@
 
                     <TextBox Grid.Row="0" Grid.Column="1"
                              x:Name="ClanskaKartaTextBox"
-                             Margin="0,5"/>
+                             Margin="0,5"
+                             TextChanged="Validacija_TextChanged"/>
 
                     <TextBlock Grid.Row="1" Grid.Column="0"
                                Text="Ime:"
@@ -48,7 +47,8 @@
 
                     <TextBox Grid.Row="1" Grid.Column="1"
                              x:Name="ImeTextBox"
-                             Margin="0,5"/>
+                             Margin="0,5"
+                             TextChanged="Validacija_TextChanged"/>
 
                     <TextBlock Grid.Row="2" Grid.Column="0"
                                Text="Prezime:"
@@ -56,7 +56,8 @@
 
                     <TextBox Grid.Row="2" Grid.Column="1"
                              x:Name="PrezimeTextBox"
-                             Margin="0,5"/>
+                             Margin="0,5"
+                             TextChanged="Validacija_TextChanged"/>
 
                     <TextBlock Grid.Row="3" Grid.Column="0"
                                Text="Datum rodjenja:"
@@ -64,7 +65,8 @@
 
                     <DatePicker Grid.Row="3" Grid.Column="1"
                                 x:Name="DatumRodjenjaDatePicker"
-                                Margin="0,5"/>
+                                Margin="0,5"
+                                SelectedDateChanged="Validacija_DateChanged"/>
 
                     <TextBlock Grid.Row="4" Grid.Column="0"
                                Text="Telefon:"
@@ -72,7 +74,8 @@
 
                     <TextBox Grid.Row="4" Grid.Column="1"
                              x:Name="TelefonTextBox"
-                             Margin="0,5"/>
+                             Margin="0,5"
+                             TextChanged="Validacija_TextChanged"/>
 
                     <TextBlock Grid.Row="5" Grid.Column="0"
                                Text="Email:"
@@ -80,7 +83,8 @@
 
                     <TextBox Grid.Row="5" Grid.Column="1"
                              x:Name="EmailTextBox"
-                             Margin="0,5"/>
+                             Margin="0,5"
+                             TextChanged="Validacija_TextChanged"/>
 
                     <TextBlock Grid.Row="6" Grid.Column="0"
                                Text="Status:"
@@ -88,7 +92,8 @@
 
                     <ComboBox Grid.Row="6" Grid.Column="1"
                               x:Name="StatusComboBox"
-                              Margin="0,5">
+                              Margin="0,5"
+                              SelectionChanged="Validacija_SelectionChanged">
                         <ComboBoxItem Content="Regular"/>
                         <ComboBoxItem Content="Vip"/>
                     </ComboBox>
@@ -100,7 +105,8 @@
                     <ComboBox Grid.Row="7" Grid.Column="1"
                               x:Name="AdresaComboBox"
                               Margin="0,5"
-                              SelectedValuePath="Id"/>
+                              SelectedValuePath="Id"
+                              SelectionChanged="Validacija_SelectionChanged"/>
 
                     <TextBlock Grid.Row="8" Grid.Column="0"
                                Text="Godina clanstva:"
@@ -108,7 +114,8 @@
 
                     <TextBox Grid.Row="8" Grid.Column="1"
                              x:Name="GodinaClanstvaTextBox"
-                             Margin="0,5"/>
+                             Margin="0,5"
+                             TextChanged="Validacija_TextChanged"/>
 
                     <StackPanel Grid.Row="9"
                                 Grid.ColumnSpan="2"
