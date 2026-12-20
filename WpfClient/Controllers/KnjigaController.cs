@@ -31,6 +31,33 @@ namespace WpfClient.Controllers
             _knjigaDAO.Add(knjiga);
         }
 
+        public bool Izmeni(Knjiga izmenjenaKnjiga)
+        {
+            Knjiga postojecaKnjiga = _knjigaDAO.GetById(izmenjenaKnjiga.Id);
+
+            if (postojecaKnjiga == null)
+                return false;
+
+            bool isbnZauzet = _knjigaDAO.GetAll().Any(k =>
+                k.Id != izmenjenaKnjiga.Id &&
+                NormalizujISBN(k.ISBN1) == NormalizujISBN(izmenjenaKnjiga.ISBN1));
+
+            if (isbnZauzet)
+                return false;
+
+            postojecaKnjiga.ISBN1 = izmenjenaKnjiga.ISBN1;
+            postojecaKnjiga.Naziv = izmenjenaKnjiga.Naziv;
+            postojecaKnjiga.Zanr = izmenjenaKnjiga.Zanr;
+            postojecaKnjiga.Godina_izdanja = izmenjenaKnjiga.Godina_izdanja;
+            postojecaKnjiga.Cena = izmenjenaKnjiga.Cena;
+            postojecaKnjiga.Br_strana = izmenjenaKnjiga.Br_strana;
+            postojecaKnjiga.IDIzdavaca = izmenjenaKnjiga.IDIzdavaca;
+
+            _knjigaDAO.Update(postojecaKnjiga);
+
+            return true;
+        }
+
         public List<Knjiga> GetKnjigeAutora(Autor autor)
         {
             return _knjigaDAO.GetAll().Where(k => autor.IDNapisanih_knjiga.Contains(k.Id)).ToList();
