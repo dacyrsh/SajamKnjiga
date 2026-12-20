@@ -76,6 +76,21 @@
                 </MenuItem>
 
                 <MenuItem Header="Open">
+                    <MenuItem.Icon>
+                        <Viewbox Width="16" Height="16">
+                            <Canvas Width="24" Height="24">
+                                <Path Data="M 3,5 L 10,5 L 12,8 L 21,8 L 21,19 L 3,19 Z"
+                  Fill="#FFC107"
+                  Stroke="#795548"
+                  StrokeThickness="1"/>
+
+                                <Path Data="M 3,11 L 22,11 L 19,21 L 3,21 Z"
+                  Fill="#FFB300"
+                  Stroke="#795548"
+                  StrokeThickness="1"/>
+                            </Canvas>
+                        </Viewbox>
+                    </MenuItem.Icon>
                     <MenuItem Header="Posetioci" Click="Posetioci_Click"/>
                     <MenuItem Header="Knjige" Click="Knjige_Click"/>
                     <MenuItem Header="Autori" Click="Autori_Click"/>
