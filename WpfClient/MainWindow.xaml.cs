@@ -174,8 +174,26 @@ namespace WpfClient
         {
             if (MainTabControl.SelectedIndex == 0)
             {
-                MessageBox.Show("Izmena posetioca");
+                if (PosetiociDataGrid.SelectedItem is PosetilacDTO izabraniDTO)
+                {
+                    PosetilacDAO posetilacDAO = new PosetilacDAO();
+                    Posetilac posetilac = posetilacDAO.GetById(izabraniDTO.Id);
+                    if (posetilac != null)
+                    {
+                        IzmenaPosetiocaWindow prozor = new IzmenaPosetiocaWindow(posetilac);
+                        prozor.Owner = this;
+                        if (prozor.ShowDialog() == true)
+                        {
+                            UcitajPosetioce();
+                        }
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Prvo izaberite posetioca iz tabele!");
+                }
             }
+
             else if (MainTabControl.SelectedIndex == 1)
             {
                 if (AutoriDataGrid.SelectedItem is Autor autor)

@@ -40,9 +40,9 @@ namespace Core.DAO
             T oldObj = GetById(obj.Id);
             if (oldObj == null) return null;
 
+            int index = _objs.IndexOf(oldObj);
 
-
-            obj = oldObj;
+            _objs[index] = obj;
             _storage.Save(_objs);
             return oldObj;
         }
