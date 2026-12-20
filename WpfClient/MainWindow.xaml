@@ -91,10 +91,30 @@
                             </Canvas>
                         </Viewbox>
                     </MenuItem.Icon>
-                    <MenuItem Header="Posetioci" Click="Posetioci_Click"/>
-                    <MenuItem Header="Knjige" Click="Knjige_Click"/>
-                    <MenuItem Header="Autori" Click="Autori_Click"/>
-                    <MenuItem Header="Izdavaci"  Click="Izdavaci_Click"/>
+                    <!-- POSETIOCI -->
+                    <MenuItem Header="Posetioci" Click="Posetioci_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="👤" FontSize="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <!-- KNJIGE -->
+                    <MenuItem Header="Knjige" Click="Knjige_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="📖" FontSize="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <!-- AUTORI -->
+                    <MenuItem Header="Autori" Click="Autori_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="✍" FontSize="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
+                    <!-- IZDAVACI -->
+                    <MenuItem Header="Izdavaci" Click="Izdavaci_Click">
+                        <MenuItem.Icon>
+                            <TextBlock Text="🏢" FontSize="14"/>
+                        </MenuItem.Icon>
+                    </MenuItem>
                     <MenuItem Header= "Close"  Command="{x:Static local:MainWindow.CloseCommand}"
           InputGestureText="Ctrl+C">
                         <MenuItem.Icon>
