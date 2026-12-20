@@ -67,6 +67,12 @@ namespace WpfClient
         "Delete",
         typeof(MainWindow)
     );
+        public static readonly RoutedUICommand AboutCommand =
+        new RoutedUICommand(
+        "About",
+        "About",
+        typeof(MainWindow)
+    );
 
         public MainWindow()
         {
@@ -106,7 +112,7 @@ namespace WpfClient
         {
             MainTabControl.SelectedIndex = 2;
         }
-        private void About_Click(object sender, RoutedEventArgs e)
+        private void AboutCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             MessageBox.Show("Sajam knjiga\n" +
                 "Verzija: 1.0\n\n" +

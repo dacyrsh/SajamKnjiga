@@ -23,6 +23,8 @@
         <KeyBinding Key="D"
             Modifiers="Control"
             Command="{x:Static local:MainWindow.DeleteCommand}"/>
+        <KeyBinding Key="F1"
+            Command="{x:Static local:MainWindow.AboutCommand}"/>
     </Window.InputBindings>
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static local:MainWindow.CloseCommand}"
@@ -35,6 +37,9 @@
                     Executed="EditCommand_Executed"/>
         <CommandBinding Command="{x:Static local:MainWindow.DeleteCommand}"
     Executed="DeleteCommand_Executed"/>
+        <CommandBinding
+    Command="{x:Static local:MainWindow.AboutCommand}"
+    Executed="AboutCommand_Executed"/>
     </Window.CommandBindings>
     <Grid>
         <Grid.RowDefinitions>
@@ -173,7 +178,8 @@
             </MenuItem>
 
             <MenuItem Header="Help">
-                <MenuItem Header="About" Click="About_Click">
+                <MenuItem Header="About" Command="{x:Static local:MainWindow.AboutCommand}"
+          InputGestureText="F1">
                 <MenuItem.Icon>
                     <Viewbox Width="16" Height="16">
                         <Canvas Width="24" Height="24">
