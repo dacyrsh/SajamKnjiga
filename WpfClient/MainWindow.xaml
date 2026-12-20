@@ -37,6 +37,9 @@
         <KeyBinding Key="I"
             Modifiers="Ctrl"
             Command="{x:Static local:MainWindow.IzdavaciCommand}"/>
+        <KeyBinding Key="F"
+            Modifiers="Control"
+            Command="{x:Static local:MainWindow.SearchCommand}"/>
     </Window.InputBindings>
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static local:MainWindow.CloseCommand}"
@@ -59,6 +62,8 @@
     Executed="KnjigeCommand_Executed"/>
         <CommandBinding Command="{x:Static local:MainWindow.IzdavaciCommand}"
     Executed="IzdavaciCommand_Executed"/>
+        <CommandBinding Command="{x:Static local:MainWindow.SearchCommand}"
+    Executed="SearchCommand_Executed"/>
     </Window.CommandBindings>
     <Grid>
         <Grid.RowDefinitions>
@@ -285,8 +290,8 @@
 
             <Button Width="35"
             Height="30"
-            ToolTip="Pretrazi"
-            Click="Search_Click">
+            ToolTip="Pretrazi (Ctrl+F)"
+            Command="{x:Static local:MainWindow.SearchCommand}">
 
                 <Viewbox Width="18" Height="18">
                     <Canvas Width="24" Height="24">

@@ -102,6 +102,13 @@ namespace WpfClient
         "Izdavaci",
         typeof(MainWindow)
     );
+        // pretraga
+        public static readonly RoutedUICommand SearchCommand =
+        new RoutedUICommand(
+        "Search",
+        "Search",
+        typeof(MainWindow)
+    );
         public MainWindow()
         {
             InitializeComponent();
@@ -335,10 +342,9 @@ namespace WpfClient
                 ApplicationStatusText.Text = $"Sajam knjiga - {selectedTab.Header}";
             }
         }
-        private void Search_Click(object sender, RoutedEventArgs e)
+        private void SearchCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             string tekst = SearchTextBox.Text;
-
             MessageBox.Show($"Pretraga: {tekst}");
         }
         private void UcitajPosetioce()
