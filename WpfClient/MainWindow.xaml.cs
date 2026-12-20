@@ -95,6 +95,13 @@ namespace WpfClient
         "Knjige",
         typeof(MainWindow)
     );
+        // izdavaci
+        public static readonly RoutedUICommand IzdavaciCommand =
+        new RoutedUICommand(
+        "Izdavaci",
+        "Izdavaci",
+        typeof(MainWindow)
+    );
         public MainWindow()
         {
             InitializeComponent();
@@ -351,6 +358,12 @@ namespace WpfClient
         private void KnjigeCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             MainTabControl.SelectedIndex = 2;
+        }
+        private void IzdavaciCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            IzdavaciWindow prozor = new IzdavaciWindow();
+            prozor.Owner = this;
+            prozor.Show();
         }
     }
 }

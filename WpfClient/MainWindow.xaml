@@ -34,6 +34,9 @@
         <KeyBinding Key="K"
             Modifiers="Ctrl"
             Command="{x:Static local:MainWindow.KnjigeCommand}"/>
+        <KeyBinding Key="I"
+            Modifiers="Ctrl"
+            Command="{x:Static local:MainWindow.IzdavaciCommand}"/>
     </Window.InputBindings>
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static local:MainWindow.CloseCommand}"
@@ -54,6 +57,8 @@
     Executed="AutoriCommand_Executed"/>
         <CommandBinding Command="{x:Static local:MainWindow.KnjigeCommand}"
     Executed="KnjigeCommand_Executed"/>
+        <CommandBinding Command="{x:Static local:MainWindow.IzdavaciCommand}"
+    Executed="IzdavaciCommand_Executed"/>
     </Window.CommandBindings>
     <Grid>
         <Grid.RowDefinitions>
@@ -132,7 +137,8 @@
                         </MenuItem.Icon>
                     </MenuItem>
                     <!-- IZDAVACI -->
-                    <MenuItem Header="Izdavaci" Click="Izdavaci_Click">
+                    <MenuItem Header="Izdavaci" Command="{x:Static local:MainWindow.IzdavaciCommand}"
+          InputGestureText="Ctrl+I">
                         <MenuItem.Icon>
                             <TextBlock Text="🏢" FontSize="14"/>
                         </MenuItem.Icon>
