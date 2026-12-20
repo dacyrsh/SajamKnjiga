@@ -235,7 +235,18 @@ namespace WpfClient
             }
             else if (MainTabControl.SelectedIndex == 2)
             {
-                MessageBox.Show("Izmena knjige");
+                if (KnjigeDataGrid.SelectedItem is Knjiga knjiga)
+                {
+                    IzmenaKnjigeWindow prozor =
+                        new IzmenaKnjigeWindow(knjiga, _knjigaController);
+
+                    prozor.Owner = this;
+                    prozor.ShowDialog();
+                }
+                else
+                {
+                    MessageBox.Show("Prvo izaberite knjigu iz tabele!");
+                }
             }
         }
         private void DeleteCommand_Executed(object sender, ExecutedRoutedEventArgs e)
