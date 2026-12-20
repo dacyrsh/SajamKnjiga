@@ -25,5 +25,9 @@ namespace WpfClient.Controllers
         {
             return _adresaDAO.GetById(id);
         }
+        public void Dodaj(Posetilac posetilac)
+        {
+            _posetilacDAO.Add(posetilac);
+        }
     }
 }
