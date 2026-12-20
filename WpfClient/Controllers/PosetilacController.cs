@@ -33,5 +33,14 @@ namespace WpfClient.Controllers
         {
             _posetilacDAO.Add(posetilac);
         }
+        public bool Izmeni(Posetilac posetilac)
+        {
+            Posetilac postojeci = _posetilacDAO.GetById(posetilac.Id);
+            if (postojeci == null)
+                return false;
+
+            _posetilacDAO.Update(posetilac);
+            return true;
+        }
     }
 }
