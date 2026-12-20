@@ -78,5 +78,10 @@ namespace WpfClient.Controllers
             _posetilacDAO.Remove(idPosetioca);
             return true;
         }
+        public void Save()
+        {
+            _posetilacDAO.Save();
+            _adresaDAO.Save();
+        }
     }
 }
