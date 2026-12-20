@@ -28,6 +28,9 @@
         <KeyBinding Key="P"
             Modifiers="Control"
             Command="{x:Static local:MainWindow.PosetiociCommand}"/>
+        <KeyBinding Key="A"
+            Modifiers="Control+Shift"
+            Command="{x:Static local:MainWindow.AutoriCommand}"/>
     </Window.InputBindings>
     <Window.CommandBindings>
         <CommandBinding Command="{x:Static local:MainWindow.CloseCommand}"
@@ -44,6 +47,8 @@
     Executed="AboutCommand_Executed"/>
         <CommandBinding Command="{x:Static local:MainWindow.PosetiociCommand}"
     Executed="PosetiociCommand_Executed"/>
+        <CommandBinding Command="{x:Static local:MainWindow.AutoriCommand}"
+    Executed="AutoriCommand_Executed"/>
     </Window.CommandBindings>
     <Grid>
         <Grid.RowDefinitions>
@@ -114,7 +119,8 @@
                         </MenuItem.Icon>
                     </MenuItem>
                     <!-- AUTORI -->
-                    <MenuItem Header="Autori" Click="Autori_Click">
+                    <MenuItem Header="Autori" Command="{x:Static local:MainWindow.AutoriCommand}"
+          InputGestureText="Ctrl+Shift+A">
                         <MenuItem.Icon>
                             <TextBlock Text="✍" FontSize="14"/>
                         </MenuItem.Icon>

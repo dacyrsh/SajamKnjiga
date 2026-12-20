@@ -79,6 +79,12 @@ namespace WpfClient
         "Posetioci",
         typeof(MainWindow)
     );
+        public static readonly RoutedUICommand AutoriCommand =
+        new RoutedUICommand(
+        "Autori",
+        "Autori",
+        typeof(MainWindow)
+    );
         public MainWindow()
         {
             InitializeComponent();
@@ -327,6 +333,10 @@ namespace WpfClient
         private void PosetiociCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             MainTabControl.SelectedIndex = 0;
+        }
+        private void AutoriCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            MainTabControl.SelectedIndex = 1;
         }
     }
 }
