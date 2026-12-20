@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Core.DAO;
 using Core.Models;
+using System.Linq;
 
 namespace WpfClient.Controllers
 {
@@ -40,6 +41,41 @@ namespace WpfClient.Controllers
                 return false;
 
             _posetilacDAO.Update(posetilac);
+            return true;
+        }
+        public bool Obrisi(int idPosetioca)
+        {
+            Posetilac posetilac = _posetilacDAO.GetById(idPosetioca);
+            if (posetilac == null)
+                return false;
+
+            KupovinaDAO kupovinaDAO = new KupovinaDAO();
+            KnjigaDAO knjigaDAO = new KnjigaDAO();
+
+            // 1. Brisanje svih kupovina posetioca
+            var kupovine = kupovinaDAO.GetAll()
+                .Where(k => k.IDposetioca == idPosetioca)
+                .ToList();
+            foreach (var kupovina in kupovine)
+            {
+                kupovinaDAO.Remove(kupovina.Id);
+            }
+
+            // 2. Uklanjanje posetioca iz knjiga
+            foreach (var knjiga in knjigaDAO.GetAll().ToList())
+            {
+                int uklonjeniKupci =
+                    knjiga.IDKupaca.RemoveAll(id => id == idPosetioca);
+                int uklonjeneZelje =
+                    knjiga.IDZelja.RemoveAll(id => id == idPosetioca);
+
+                if (uklonjeniKupci > 0 || uklonjeneZelje > 0)
+                {
+                    knjigaDAO.Update(knjiga);
+                }
+            }
+            // 3. Brisanje posetioca
+            _posetilacDAO.Remove(idPosetioca);
             return true;
         }
     }
