@@ -57,7 +57,35 @@ namespace WpfClient.Views
 
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Izmena posetioca");
+            if (!PotvrdiButton.IsEnabled)
+                return;
+            Posetilac izmenjen = new Posetilac(
+            _posetilac.Id,
+            ImeTextBox.Text,
+            PrezimeTextBox.Text,
+            DateOnly.FromDateTime(DatumRodjenjaDatePicker.SelectedDate.Value),
+            (int)AdresaComboBox.SelectedValue,
+            TelefonTextBox.Text,
+            EmailTextBox.Text,
+            ClanskaKartaTextBox.Text,
+            int.Parse(GodinaClanstvaTextBox.Text),
+            StatusComboBox.SelectedIndex == 0
+            ? TipStatusa.Regular
+            : TipStatusa.Vip,
+            _posetilac.Ocena_recenzija
+            );
+
+            // Cuvamo postojece veze
+            izmenjen.Kupljene_knjige = new List<int>(_posetilac.Kupljene_knjige);
+            izmenjen.Lista_zelja = new List<int>(_posetilac.Lista_zelja);
+
+            PosetilacDAO dao = new PosetilacDAO();
+
+            dao.Update(izmenjen);
+
+            MessageBox.Show("Pokusaj izmene je zavrsen.");
+
+            DialogResult = true;
         }
         private void Validacija_TextChanged(object sender, TextChangedEventArgs e)
         {
