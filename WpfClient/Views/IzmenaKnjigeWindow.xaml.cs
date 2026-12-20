@@ -48,7 +48,43 @@ namespace WpfClient.Views
         }
         private void Potvrdi_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show("Izmena knjige");
+            if (!int.TryParse(GodinaTextBox.Text, out int godina) ||
+        !double.TryParse(CenaTextBox.Text, out double cena) ||
+        !int.TryParse(BrojStranaTextBox.Text, out int brojStrana) ||
+        godina <= 0 || cena <= 0 || brojStrana <= 0)
+            {
+                MessageBox.Show("Unesite ispravne podatke.");
+                return;
+            }
+
+            Knjiga izmenjenaKnjiga = new Knjiga
+            {
+                Id = _knjiga.Id,
+                ISBN1 = ISBNTextBox.Text.Trim(),
+                Naziv = NazivTextBox.Text.Trim(),
+                Zanr = ZanrTextBox.Text.Trim(),
+                Godina_izdanja = godina,
+                Cena = cena,
+                Br_strana = brojStrana,
+                IDIzdavaca = IzdavacComboBox.SelectedValue is int idIzdavaca
+                    ? idIzdavaca
+                    : _knjiga.IDIzdavaca
+            };
+
+            bool uspesno = _knjigaController.Izmeni(izmenjenaKnjiga);
+
+            if (!uspesno)
+            {
+                MessageBox.Show(
+                    "Izmena nije uspela. Proverite da li već postoji knjiga sa istim ISBN-om.",
+                    "Greška",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+
+                return;
+            }
+
+            DialogResult = true;
         }
         private void Validacija_TextChanged(object sender, TextChangedEventArgs e)
         {

@@ -241,7 +241,10 @@ namespace WpfClient
                         new IzmenaKnjigeWindow(knjiga, _knjigaController);
 
                     prozor.Owner = this;
-                    prozor.ShowDialog();
+                    if (prozor.ShowDialog() == true)
+                    {
+                        KnjigeDataGrid.Items.Refresh();
+                    }
                 }
                 else
                 {
