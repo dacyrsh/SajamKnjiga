@@ -168,7 +168,7 @@ namespace WpfClient
                     Posetilac posetilac = posetilacDAO.GetById(izabraniDTO.Id);
                     if (posetilac != null)
                     {
-                        IzmenaPosetiocaWindow prozor = new IzmenaPosetiocaWindow(posetilac);
+                        IzmenaPosetiocaWindow prozor = new IzmenaPosetiocaWindow(posetilac, _posetilacController);
                         prozor.Owner = this;
                         if (prozor.ShowDialog() == true)
                         {

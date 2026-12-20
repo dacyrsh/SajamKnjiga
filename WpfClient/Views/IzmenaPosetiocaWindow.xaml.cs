@@ -12,6 +12,7 @@ using System.Windows.Shapes;
 using Core.DAO;
 using Core.Models;
 using System.Text.RegularExpressions;
+using WpfClient.Controllers;
 
 namespace WpfClient.Views
 {
@@ -21,10 +22,12 @@ namespace WpfClient.Views
     public partial class IzmenaPosetiocaWindow : Window
     {
         private Posetilac _posetilac;
-        public IzmenaPosetiocaWindow(Posetilac posetilac)
+        private readonly PosetilacController _posetilacController;
+        public IzmenaPosetiocaWindow(Posetilac posetilac, PosetilacController posetilacController)
         {
             InitializeComponent();
             _posetilac = posetilac;
+            _posetilacController = posetilacController;
 
             ClanskaKartaTextBox.Text = posetilac.Clanska_karta;
             ImeTextBox.Text = posetilac.Ime;
@@ -45,8 +48,7 @@ namespace WpfClient.Views
                 StatusComboBox.SelectedIndex = 1;
             }
 
-            AdresaDAO adresaDAO = new AdresaDAO();
-            AdresaComboBox.ItemsSource = adresaDAO.GetAll();
+            AdresaComboBox.ItemsSource = _posetilacController.GetSveAdrese();
             AdresaComboBox.SelectedValue = posetilac.IDAdrese;
             ProveriValidnost();
         }
@@ -79,12 +81,12 @@ namespace WpfClient.Views
             izmenjen.Kupljene_knjige = new List<int>(_posetilac.Kupljene_knjige);
             izmenjen.Lista_zelja = new List<int>(_posetilac.Lista_zelja);
 
-            PosetilacDAO dao = new PosetilacDAO();
-
-            dao.Update(izmenjen);
-
+            if (!_posetilacController.Izmeni(izmenjen))
+            {
+                MessageBox.Show("Posetilac nije pronadjen!");
+                return;
+            }
             MessageBox.Show("Pokusaj izmene je zavrsen.");
-
             DialogResult = true;
         }
         private void Validacija_TextChanged(object sender, TextChangedEventArgs e)
