@@ -30,6 +30,7 @@ namespace WpfClient
         private readonly AutorController _autorController = new();
 
         private readonly KnjigaController _knjigaController = new();
+        private readonly PosetilacController _posetilacController = new();
 
         // close
         public static readonly RoutedUICommand CloseCommand =
@@ -328,17 +329,15 @@ namespace WpfClient
         }
         private void UcitajPosetioce()
         {
-            PosetilacDAO posetilacDAO = new PosetilacDAO();
-            AdresaDAO adresaDAO = new AdresaDAO();
+            List<PosetilacDTO> posetiociDTO = new List<PosetilacDTO>();
 
-            List<PosetilacDTO> posetilacDTO = new List<PosetilacDTO>();
-            foreach (var posetilac in posetilacDAO.GetAll())
+            foreach (var posetilac in _posetilacController.GetAll())
             {
-                var adresa = adresaDAO.GetById(posetilac.IDAdrese);
+                var adresa = _posetilacController.GetAdresa(posetilac.IDAdrese);
                 PosetilacDTO dto = new PosetilacDTO(posetilac, adresa);
-                posetilacDTO.Add(dto);
+                posetiociDTO.Add(dto);
             }
-            PosetiociDataGrid.ItemsSource = posetilacDTO;
+            PosetiociDataGrid.ItemsSource = posetiociDTO;
         }
     }
 }
