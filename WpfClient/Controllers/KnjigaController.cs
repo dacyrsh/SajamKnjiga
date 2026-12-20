@@ -116,10 +116,11 @@ namespace WpfClient.Controllers
                     List<Kupovina> preostaleKupovine = kupovinaDAO.GetAll().Where(k => k.IDposetioca == posetilac.Id).ToList();
                     posetilac.Ocena_recenzija = preostaleKupovine.Count == 0 ? 0 : preostaleKupovine.Average(k => k.Ocena);
 
-                    if(promenjenaListaZelja || promenjeneKupovine || kupac)
-                    {
-                        posetilacDAO.Update(posetilac);
-                    }
+                }
+
+                if (promenjenaListaZelja || promenjeneKupovine || kupac)
+                {
+                    posetilacDAO.Update(posetilac);
                 }
             }
         }
