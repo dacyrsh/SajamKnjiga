@@ -67,7 +67,48 @@ namespace WpfClient
         "Delete",
         typeof(MainWindow)
     );
-
+        // about
+        public static readonly RoutedUICommand AboutCommand =
+        new RoutedUICommand(
+        "About",
+        "About",
+        typeof(MainWindow)
+    );
+        // posetioci
+        public static readonly RoutedUICommand PosetiociCommand =
+        new RoutedUICommand(
+        "Posetioci",
+        "Posetioci",
+        typeof(MainWindow)
+    );
+        // autori
+        public static readonly RoutedUICommand AutoriCommand =
+        new RoutedUICommand(
+        "Autori",
+        "Autori",
+        typeof(MainWindow)
+    );
+        // knjige
+        public static readonly RoutedUICommand KnjigeCommand =
+        new RoutedUICommand(
+        "Knjige",
+        "Knjige",
+        typeof(MainWindow)
+    );
+        // izdavaci
+        public static readonly RoutedUICommand IzdavaciCommand =
+        new RoutedUICommand(
+        "Izdavaci",
+        "Izdavaci",
+        typeof(MainWindow)
+    );
+        // pretraga
+        public static readonly RoutedUICommand SearchCommand =
+        new RoutedUICommand(
+        "Search",
+        "Search",
+        typeof(MainWindow)
+    );
         public MainWindow()
         {
             InitializeComponent();
@@ -92,26 +133,18 @@ namespace WpfClient
             // Prikaz posetilaca
             UcitajPosetioce();
         }
-        private void Posetioci_Click(object sender, RoutedEventArgs e)
-        {
-            MainTabControl.SelectedIndex = 0;
-        }
-
-        private void Autori_Click(object sender, RoutedEventArgs e)
-        {
-            MainTabControl.SelectedIndex = 1;
-        }
-
-        private void Knjige_Click(object sender, RoutedEventArgs e)
-        {
-            MainTabControl.SelectedIndex = 2;
-        }
-        private void About_Click(object sender, RoutedEventArgs e)
+        private void AboutCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             MessageBox.Show("Sajam knjiga\n" +
-                "Verzija: 1.0\n\n" +
+                "Verzija: 1.2\n\n" +
                 "Aplikacija za upravljanje sajmom knjiga.\n\n" +
-                "Autori: Uros Medak i Milica Savic",
+                "Autori:\n\n" +
+                "Uros Medak\n" +
+                "Student Fakulteta tehnickih nauka u Novom Sadu zainteresovan za programiranje i razvoj informacionih sistema.\n" +
+                "Na projektu Sajam knjiga radio je na funkcionalnostima vezanim za autore, adrese i knjige.\n\n"+
+                "Milica Savic\n" +
+                "Studentkinja Fakulteta tehnickih nauka u Novom Sadu zainteresovana za razvoj softvera i rad sa bazama podataka.\n" +
+                "Na projektu Sajam knjiga bavila se implementacijom funkcionalnosti za posetioce, izdavace i kupovine.\n" ,
                 "About",
                 MessageBoxButton.OK,
                 MessageBoxImage.Information
@@ -280,14 +313,6 @@ namespace WpfClient
                 }
             }
         }
-        private void Izdavaci_Click(object sender, RoutedEventArgs e)
-        {
-            IzdavaciWindow prozor = new IzdavaciWindow();
-
-            prozor.Owner = this;
-            prozor.Show();
-        }
-
         private void MainTabControl_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             if(MainTabControl.SelectedItem is TabItem selectedTab)
@@ -295,11 +320,9 @@ namespace WpfClient
                 ApplicationStatusText.Text = $"Sajam knjiga - {selectedTab.Header}";
             }
         }
-      
-        private void Search_Click(object sender, RoutedEventArgs e)
+        private void SearchCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
             string tekst = SearchTextBox.Text;
-
             MessageBox.Show($"Pretraga: {tekst}");
         }
         private void UcitajPosetioce()
@@ -313,6 +336,24 @@ namespace WpfClient
                 posetiociDTO.Add(dto);
             }
             PosetiociDataGrid.ItemsSource = posetiociDTO;
+        }
+        private void PosetiociCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            MainTabControl.SelectedIndex = 0;
+        }
+        private void AutoriCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            MainTabControl.SelectedIndex = 1;
+        }
+        private void KnjigeCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            MainTabControl.SelectedIndex = 2;
+        }
+        private void IzdavaciCommand_Executed(object sender, ExecutedRoutedEventArgs e)
+        {
+            IzdavaciWindow prozor = new IzdavaciWindow();
+            prozor.Owner = this;
+            prozor.Show();
         }
     }
 }
