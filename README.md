@@ -18,5 +18,3 @@ Rad podeljen na:
 -> AutorController, KnjigaController
 -> IzmenaAutoraWindow, BrisanjeAutoraWindow, BrisanjeKnjigeWindow
 -> Status Bar
--> DodavanjeAutoraWindow, IzmenaAutoraWondow, DodvanjeKnjigeWindow
--> AutorController, KnjigaController
