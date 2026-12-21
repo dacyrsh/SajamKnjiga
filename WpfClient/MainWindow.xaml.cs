@@ -130,8 +130,16 @@ namespace WpfClient
 
             // Prikaz knjiga
             KnjigeDataGrid.ItemsSource = _knjigaController.GetAll();
+            _knjigaController.KnjigePromenjene += () =>
+            {
+                KnjigeDataGrid.Items.Refresh();
+            };
             // Prikaz posetilaca
             UcitajPosetioce();
+            _posetilacController.PosetiociPromenjeni += () =>
+            {
+                UcitajPosetioce();
+            };
         }
         private void AboutCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
@@ -171,10 +179,7 @@ namespace WpfClient
                 DodavanjeAutoraWindow prozor = new DodavanjeAutoraWindow(_autorController);
                 prozor.Owner = this;
 
-                if(prozor.ShowDialog() == true)
-                {
-                    AutoriDataGrid.Items.Refresh();
-                }
+                prozor.ShowDialog();
             }
             else if (MainTabControl.SelectedIndex == 2)
             {
@@ -203,10 +208,7 @@ namespace WpfClient
                     {
                         IzmenaPosetiocaWindow prozor = new IzmenaPosetiocaWindow(posetilac, _posetilacController);
                         prozor.Owner = this;
-                        if (prozor.ShowDialog() == true)
-                        {
-                            UcitajPosetioce();
-                        }
+                        prozor.ShowDialog();
                     }
                 }
                 else
@@ -241,10 +243,7 @@ namespace WpfClient
                         new IzmenaKnjigeWindow(knjiga, _knjigaController);
 
                     prozor.Owner = this;
-                    if (prozor.ShowDialog() == true)
-                    {
-                        KnjigeDataGrid.Items.Refresh();
-                    }
+                    prozor.ShowDialog();
                 }
                 else
                 {
@@ -316,7 +315,6 @@ namespace WpfClient
                         if (_knjigaController.Obrisi(knjiga.Id, _autorController))
                         {
                             AutoriDataGrid.Items.Refresh();
-                            KnjigeDataGrid.Items.Refresh();
                             UcitajPosetioce();
                         }
                     }

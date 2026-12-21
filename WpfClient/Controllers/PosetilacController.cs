@@ -12,6 +12,12 @@ namespace WpfClient.Controllers
         private readonly PosetilacDAO _posetilacDAO = new();
         private readonly AdresaDAO _adresaDAO = new();
 
+        public event Action? PosetiociPromenjeni;
+        private void ObavestiOPromeni()
+        {
+            PosetiociPromenjeni?.Invoke();
+        }
+
         public List<Adresa> GetSveAdrese()
         {
             return _adresaDAO.GetAll();
@@ -33,6 +39,7 @@ namespace WpfClient.Controllers
         public void Dodaj(Posetilac posetilac)
         {
             _posetilacDAO.Add(posetilac);
+            ObavestiOPromeni();
         }
         public bool Izmeni(Posetilac posetilac)
         {
@@ -41,6 +48,7 @@ namespace WpfClient.Controllers
                 return false;
 
             _posetilacDAO.Update(posetilac);
+            ObavestiOPromeni();
             return true;
         }
         public bool Obrisi(int idPosetioca)
