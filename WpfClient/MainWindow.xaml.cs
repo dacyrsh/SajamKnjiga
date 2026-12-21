@@ -136,6 +136,10 @@ namespace WpfClient
             };
             // Prikaz posetilaca
             UcitajPosetioce();
+            _posetilacController.PosetiociPromenjeni += () =>
+            {
+                UcitajPosetioce();
+            };
         }
         private void AboutCommand_Executed(object sender, ExecutedRoutedEventArgs e)
         {
@@ -204,10 +208,7 @@ namespace WpfClient
                     {
                         IzmenaPosetiocaWindow prozor = new IzmenaPosetiocaWindow(posetilac, _posetilacController);
                         prozor.Owner = this;
-                        if (prozor.ShowDialog() == true)
-                        {
-                            UcitajPosetioce();
-                        }
+                        prozor.ShowDialog();
                     }
                 }
                 else
