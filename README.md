@@ -15,3 +15,5 @@ Rad podeljen na:
 -> I_ID, IEntityDAO
 -> GenericDAO, AdresaDAO, AutorDAO, KnjigaDAO
 -> GenericView, MainConsoleView, AdresaView, AutorView, KnjigaView
+-> AutorController, KnjigaController
+-> IzmenaAutoraWindow, BrisanjeAutoraWindow, BrisanjeKnjigeWindow
