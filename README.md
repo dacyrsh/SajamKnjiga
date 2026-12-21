@@ -17,3 +17,6 @@ Rad podeljen na:
 -> GenericView, MainConsoleView, AdresaView, AutorView, KnjigaView
 -> AutorController, KnjigaController
 -> IzmenaAutoraWindow, BrisanjeAutoraWindow, BrisanjeKnjigeWindow
+-> Status Bar
+-> DodavanjeAutoraWindow, IzmenaAutoraWondow, DodvanjeKnjigeWindow
+-> AutorController, KnjigaController
