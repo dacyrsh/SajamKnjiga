@@ -11,6 +11,12 @@ namespace WpfClient.Controllers
     {
         private readonly KnjigaDAO _knjigaDAO = new();
 
+        public event Action? KnjigePromenjene;
+        private void ObavestiOPromeni()
+        {
+            KnjigePromenjene?.Invoke();
+        }
+
         public List<Knjiga> GetAll()
         {
             return _knjigaDAO.GetAll();
@@ -29,6 +35,7 @@ namespace WpfClient.Controllers
         public void Dodaj(Knjiga knjiga)
         {
             _knjigaDAO.Add(knjiga);
+            ObavestiOPromeni();
         }
 
         public bool Izmeni(Knjiga izmenjenaKnjiga)
@@ -60,6 +67,7 @@ namespace WpfClient.Controllers
             {
                 AzurirajIzdavace(postojecaKnjiga, stariIzdavacId);
             }
+            ObavestiOPromeni();
 
             return true;
         }
@@ -131,10 +139,10 @@ namespace WpfClient.Controllers
             autorController.UkloniKnjigu(knjigaId);
 
             UkloniKnjiguKodIzdavaca(knjiga);
-
             UkloniKupovineIZelje(knjigaId);
 
             _knjigaDAO.Remove(knjigaId);
+            ObavestiOPromeni();
 
             return true;
         }
