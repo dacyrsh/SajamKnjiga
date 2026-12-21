@@ -118,7 +118,8 @@ namespace WpfClient.Views
                 double.TryParse(CenaTextBox.Text, out double cena) &&
                 cena > 0 &&
                 int.TryParse(BrojStranaTextBox.Text, out int brojStrana) &&
-                brojStrana > 0;
+                brojStrana > 0 &&
+                IzdavacComboBox.SelectedItem != null;
 
             PotvrdiButton.IsEnabled = validno;
         }
