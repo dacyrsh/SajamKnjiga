@@ -31,6 +31,78 @@ namespace WpfClient.Controllers
             _knjigaDAO.Add(knjiga);
         }
 
+        public bool Izmeni(Knjiga izmenjenaKnjiga)
+        {
+            Knjiga postojecaKnjiga = _knjigaDAO.GetById(izmenjenaKnjiga.Id);
+
+            if (postojecaKnjiga == null)
+                return false;
+
+            bool isbnZauzet = _knjigaDAO.GetAll().Any(k =>
+                k.Id != izmenjenaKnjiga.Id &&
+                NormalizujISBN(k.ISBN1) == NormalizujISBN(izmenjenaKnjiga.ISBN1));
+
+            if (isbnZauzet)
+                return false;
+
+            postojecaKnjiga.ISBN1 = izmenjenaKnjiga.ISBN1;
+            postojecaKnjiga.Naziv = izmenjenaKnjiga.Naziv;
+            postojecaKnjiga.Zanr = izmenjenaKnjiga.Zanr;
+            postojecaKnjiga.Godina_izdanja = izmenjenaKnjiga.Godina_izdanja;
+            postojecaKnjiga.Cena = izmenjenaKnjiga.Cena;
+            postojecaKnjiga.Br_strana = izmenjenaKnjiga.Br_strana;
+            
+            int stariIzdavacId = postojecaKnjiga.IDIzdavaca;
+            postojecaKnjiga.IDIzdavaca = izmenjenaKnjiga.IDIzdavaca;
+            _knjigaDAO.Update(postojecaKnjiga);
+
+            if (stariIzdavacId != postojecaKnjiga.IDIzdavaca)
+            {
+                AzurirajIzdavace(postojecaKnjiga, stariIzdavacId);
+            }
+
+            return true;
+        }
+
+        private void AzurirajIzdavace(Knjiga knjiga, int stariIzdavacId)
+        {
+            IzdavacDAO izdavacDAO = new IzdavacDAO();
+
+            foreach (Izdavac izdavac in izdavacDAO.GetAll().ToList())
+            {
+                if (izdavac.Id == stariIzdavacId)
+                {
+                    izdavac.Knjige.RemoveAll(id => id == knjiga.Id);
+                }
+
+                if (izdavac.Id == knjiga.IDIzdavaca)
+                {
+                    if (!izdavac.Knjige.Contains(knjiga.Id))
+                    {
+                        izdavac.Knjige.Add(knjiga.Id);
+                    }
+                }
+
+                if (izdavac.Id == stariIzdavacId ||
+                    izdavac.Id == knjiga.IDIzdavaca)
+                {
+                    izdavac.Autori = _knjigaDAO.GetAll()
+                        .Where(k => izdavac.Knjige.Contains(k.Id))
+                        .SelectMany(k => k.IDAutora)
+                        .Distinct()
+                        .ToList();
+
+                    if (izdavac.IDsefa != -1 &&
+                        !izdavac.Autori.Contains(izdavac.IDsefa))
+                    {
+                        izdavac.IDsefa = -1;
+                    }
+
+                    izdavacDAO.Update(izdavac);
+                }
+            }
+        }
+
         public List<Knjiga> GetKnjigeAutora(Autor autor)
         {
             return _knjigaDAO.GetAll().Where(k => autor.IDNapisanih_knjiga.Contains(k.Id)).ToList();
