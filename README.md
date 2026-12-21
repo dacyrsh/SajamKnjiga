@@ -3,7 +3,11 @@ Rad podeljen na:
 -> Izdavac, Kupovina, Posetilac
 -> IzdavacDAO, KupovinaDAO, PosetilacDAO
 -> IzdavacView, KupovinaView, PosetilacView
-   
+-> Menu Bar, Toolbar
+-> PosetilacController
+-> PosetilacDTO
+-> DodajPosetiocaWindow, IzmenaPosetiocaWondow, IzmenaKnjigeWindow, IzdavaciWindow
+ 
 2. Uroš Medak RA100-2023
 -> Autor, Knjiga, Adresa
 -> Serializer, Serializable, Storage
